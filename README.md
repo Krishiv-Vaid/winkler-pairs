@@ -87,6 +87,8 @@ BibTeX entry from the Hexagon record:
 }
 ```
 
-The Hexagon record lists the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/) for the paper. No license has been chosen for the software in this repository.
-
 Machine-readable metadata is in [CITATION.cff](CITATION.cff). Zenodo and arXiv identifiers will be added later.
+
+## License
+
+The software is available under the [MIT License](LICENSE). That license covers the code only. It does not cover the manuscript, its drafts, the documentation or the standalone data files. The Hexagon record lists the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/) for the paper.

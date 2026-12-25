@@ -8,6 +8,7 @@ authors:
     affiliation: "University of Waterloo"
     orcid: "https://orcid.org/0009-0008-0402-5703"
 repository-code: "https://github.com/Krishiv-Vaid/winkler-pairs"
+license: MIT
 preferred-citation:
   type: generic
   title: "Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes"

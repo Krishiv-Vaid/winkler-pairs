@@ -109,6 +109,8 @@ BibTeX entry from the Hexagon record:
 }
 ```
 
-The Hexagon record lists the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/) for the paper. No license has been chosen for the software in this repository.
-
 The author developed the approach, verified each theorem, proof, and finite certificate, and resolved the boundary-index ambiguity in Theorem 4.1 concerning the relabeling. ChatGPT and OpenAI Codex were used alongside the author for heuristic certificate searches, LaTeX drafting, and the Python verification scripts. This preprint has not been independently peer reviewed. No claim of publication priority is made.
+
+## License
+
+The software is available under the [MIT License](../LICENSE). That license covers the code only. It does not cover the manuscript, its drafts, the documentation or the standalone data files. The Hexagon record lists the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/) for the paper.
