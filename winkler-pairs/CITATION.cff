@@ -6,6 +6,8 @@ authors:
   - family-names: "Vaid"
     given-names: "Krishiv"
     affiliation: "University of Waterloo"
+    orcid: "https://orcid.org/0009-0008-0402-5703"
+repository-code: "https://github.com/Krishiv-Vaid/winkler-pairs"
 preferred-citation:
   type: unpublished
   title: "Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes"
@@ -13,6 +15,9 @@ preferred-citation:
     - family-names: "Vaid"
       given-names: "Krishiv"
       affiliation: "University of Waterloo"
+      orcid: "https://orcid.org/0009-0008-0402-5703"
+  status: preprint
+  repository-code: "https://github.com/Krishiv-Vaid/winkler-pairs"
   year: 2026
   month: 12
-  notes: "Preprint, 21 December 2026. OEIS A013927."
+  notes: "Preprint, 21 December 2026. Not independently peer reviewed. OEIS A013927."
