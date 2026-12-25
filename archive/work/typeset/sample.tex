@@ -1,0 +1,22 @@
+\catcode64=11
+\font\body="STIX Two Text" at 12pt
+\font\it="Times New Roman Italic" at 12pt
+\font\mathface="STIX Two Math/OT" at 12pt
+\font\maths="STIX Two Math/OT" at 8.5pt
+\font\matht="STIX Two Math/OT" at 7pt
+\font\its="Times New Roman Italic" at 8.5pt
+\font\itt="Times New Roman Italic" at 7pt
+\def\setfonts#1{\textfont#1=\mathface \scriptfont#1=\maths \scriptscriptfont#1=\matht}
+\setfonts0\setfonts2\setfonts3
+\textfont1=\it \scriptfont1=\its \scriptscriptfont1=\itt
+\count1=65
+\def\loop{\ifnum\count1<123 \XeTeXmathcode\count1=7 1 \count1 \advance\count1 by1 \expandafter\loop\fi}
+\loop
+\thinmuskip=3mu \medmuskip=4mu \thickmuskip=5mu
+\XeTeXmathcode61=3 0 61 \XeTeXmathcode45=2 0 8722 \XeTeXmathcode43=2 0 43
+\def\le{\XeTeXmathchar 3 0 "2264 }
+\body \parfillskip=0pt plus 1fil \baselineskip=16pt \hsize=430pt \vsize=660pt
+\output={\shipout\box255}
+Testing the new typesetting system. We write $m=2^{j}+n-1$ and $a(n)\le 2n^2/3$ for $n≥ 5$.
+$$ B(n)=⌈n(2n-1)/3⌉, \hskip 12pt F_i=F_{i+1}-2. $$
+\par\vfill\penalty-10000\end

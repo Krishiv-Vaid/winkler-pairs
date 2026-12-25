@@ -1,0 +1,72 @@
+Why the opening sweep can always be arranged
+-------------------------------------------
+For the minimum a(m), the construction in fact gives the inequality
+
+  a(2m-1) <= a(m) + (2m-1)(m-1)    for every m >= 2.
+
+Here is why the sweep condition entails no extra cost.
+
+First, retain the boundaries of any shortest solution. At each boundary
+exchange the largest left label for the smallest right label if the
+former is larger, otherwise skip the step. This greedy replay still
+sorts. To prove this fix a threshold and let F_i count the labels above
+it in bins 1 through i, including F_0=0. Only F_i changes at boundary i.
+In the greedy replay its new value is
+
+  max(F_(i-1), F_(i+1)-2, F_i-1).
+
+Indeed one large card moves right precisely if the left bin has a large
+card and the right bin has space for one. Otherwise the count is unchanged.
+Every permitted swap is bounded below by the same expression, by the
+capacity of the right bin and the limit of one exchanged card. Since
+this expression is nondecreasing in every argument, the greedy counts
+are at most the original counts after every step. The sorted final
+counts are already the smallest possible for each threshold and prefix.
+Thus the replay attains them all, determining the sorted bins. Minimality
+rules out skipped steps.
+
+Next, use two fixed physical slots per bin and distinguish copies. Each
+exchange can be written as a transposition of two slots, with no internal
+reordering needed. Follow the first copy of m to leave bin 1. If both
+copies later share a bin, choose that tracked copy for the next move to
+the right. It can never move left because every exchange is improving.
+When it is in bin j<m, the next use of boundary j must move it right.
+It therefore makes a sweep through fixed slots c_1,...,c_m, one per bin.
+
+While it waits at j, all other swaps are either at boundaries less than
+j or greater than j. Those on the left avoid c_j, so they are disjoint
+from every remaining sweep transposition. Those on the right are
+disjoint from every preceding sweep transposition. An earlier left
+swap and a later right swap are disjoint from each other, since the
+tracked bin index only increases. Hence commuting disjoint swaps
+collects the word into A, the full sweep, B. Here A consists of right
+swaps and B of left swaps, each retaining its original order. Swaps
+after the tracked copy reaches m are included in B.
+
+Let D be the permutation taking each initial slot to its final slot.
+It sends every bin to its mirror bin. With right-to-left composition
+we have D = B C A, where C is the sweep. Now
+
+  (D A D^(-1)) B C = D.
+
+Thus one may start with C, follow with B, and finish with A with all
+its slot addresses mapped by D. Mirroring preserves adjacency. The
+new sequence has the original length and achieves exactly D.
+
+Finally, freely order the two slots of each initial bin so the tracked
+card starts second and every subsequent c_j is first. During the sweep
+use P at each step, so the tracked card stays second as it advances.
+This only changes the internal ordering of the bins. Carry along the
+slot addresses for the later swaps accordingly. At the end each pair
+can be freely ordered to put the distinct ranks in ascending order.
+This gives precisely the premise of the doubling construction with
+a(m) in place of B(m). When m=2 the first sweep alone cannot finish
+the task, and the same argument applies. In general, the remaining
+instructions may use any pair of physical slots of adjacent bins.
+
+Consequently the excess a(n)-B(n) cannot increase under n -> 2n-1.
+A proof for all even n >= 2 other than 6 would suffice for the full
+conjecture, using the separate verified seed 11. Indeed, repeatedly
+replace an odd n>1 by (n+1)/2 until an even number is reached. If
+this reaches 6 from a larger number, its predecessor was 11. The
+missing step is a uniform construction for the remaining even sizes.

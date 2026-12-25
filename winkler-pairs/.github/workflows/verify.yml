@@ -1,0 +1,39 @@
+name: Verify certificates and build paper
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Replay and compare the verification transcript
+        run: |
+          python3 -O winkler_proof.py > "$RUNNER_TEMP/verification.txt"
+          diff -u data/verification.txt "$RUNNER_TEMP/verification.txt"
+      - name: Check the manuscript, moves and opening sweep
+        run: python3 -O audit.py
+  manuscript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra
+      - name: Compile the manuscript
+        run: make paper
+      - uses: actions/upload-artifact@v7
+        with:
+          name: manuscript
+          path: main.pdf
+          if-no-files-found: error

@@ -1,0 +1,58 @@
+# Sorting Pairs in Bins
+## Exact Values Through 39 and a Recurrence for Odd Sizes
+
+Krishiv Vaid | University of Waterloo
+
+ORCID: https://orcid.org/0009-0008-0402-5703
+
+Research status: Preprint; not peer-reviewed.
+
+Contents: Manuscript, computational source code, verification certificates, and supporting computational records.
+
+Citation: Please cite the accompanying manuscript using its archived DOI once available.
+
+The current manuscript is in [winkler-pairs/](winkler-pairs/). The archive preserves historical programs and drafts.
+
+## Verify the paper
+
+In the folder containing this README, run the following with Python 3.10 or newer:
+
+```sh
+python3 verify.py
+```
+
+On Windows, use `py -3 verify.py`. The new launcher runs the original checks with assertions enabled. Verification needs only the Python standard library. A successful run ends with `All checks passed.`
+
+| Location | Purpose |
+| --- | --- |
+| [winkler-pairs](winkler-pairs/README.md) | Current paper, LaTeX, certificate data, verification code, Makefile, offline build and GitHub workflow. See its README for details. |
+| [winkler_proof.py](winkler-pairs/winkler_proof.py) | Replays the certificates, checks the six-bin case and constructs larger examples. |
+| [audit.py](winkler-pairs/audit.py) | Checks the manuscript's words, table, move counts, reduced expressions and opening sweep. |
+| [test.py](archive/work/edits/test.py) | Checks the conjugation identity in all 24 local orders and 14,850 boundary cases. |
+| [extra.py](archive/work/revision/extra.py) | Tests the slot formulas, ceiling identity and greedy threshold transitions. |
+| [archive/work](archive/work/) | Original search programs, data files, candidate words, experimental branches, and code fragments. |
+| [archive/outputs](archive/outputs/) | Earlier Python programs and repository notes. |
+| [SHA256SUMS](SHA256SUMS) | File checksums for this distribution. |
+
+The audit covers 87 sizes and 879,034 moves. These computations check finite examples. The manuscript supplies the mathematical argument for the infinite families.
+
+## Run a small discovery search
+
+This optional example requires a C++17 compiler and Python. From the extracted folder, use a macOS or Linux shell.
+
+```sh
+cd archive/work
+c++ -std=c++17 -O2 fast.cpp -o fast
+./fast 100000 1 < data8 > example8.txt
+python3 extract.py 8 lib8 example8.txt
+```
+
+The last line should be `VERIFIED 8 40`. The search reads stored intermediate states from `data8`. The Python script reconstructs a full solution using `lib8`. Keep assertions enabled. The search programs have fixed storage limits and expect specific input formats. Finding no candidate in a limited search does not prove impossibility.
+
+## Historical files
+
+The archive preserves the original relative paths, including intermediate data, discarded experiments, and older drafts. The 12 standalone C++ sources compile separately. The additional file `end.cpp` is a shared source fragment. The shell script `runshape.sh` illustrates how the shape generator and search were combined. Some experiments depend on earlier outputs, specific working directories or command-line arguments. Use a disposable copy for experiments because some scripts overwrite files. No full rerun of the exploratory search is required for verification.
+
+For the current typesetting instructions, see [the paper README](winkler-pairs/README.md). The historical folders `archive/work/revision`, `archive/work/edits` and `archive/work/typeset` preserve editing and PDF tests. Their optional tools include Tectonic, Poppler, Swift with macOS PDFKit and AppKit, Pillow, pdfplumber, pypdf and pypdfium2. Historical build scripts target earlier layouts and may expect generated images or a working copy of the paper. Use the current build scripts inside `winkler-pairs` for the released paper.
+
+This distribution includes saved project source and text data. It omits compiled binaries, caches, duplicate extraction folders, page screenshots, and external software installations.

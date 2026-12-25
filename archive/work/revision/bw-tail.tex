@@ -1,0 +1,48 @@
+\def\papersection#1{\par\penalty-100\vskip 11pt{\heading #1\par}\nobreak\vskip4pt}
+\def\papersubsection#1{\par\vskip7pt{\subhead #1\par}\nobreak}
+\def\claim#1{\par\vskip3pt\noindent{\bf #1.}\hskip6pt\ignorespaces}
+\def\proofhead{\par\noindent{\it Proof.}\hskip6pt\ignorespaces}
+\def\qend{\unskip\nobreak\hskip 6pt plus 1fill\hbox{$□$}\par}
+\def\centerline#1{\hbox to \hsize{\hfil #1\hfil}}
+\def\paperhead{\vskip2pt\centerline{\titleface\PaperTitle}\vskip7pt
+  \centerline{\subtitleface\PaperSubtitle}\vskip15pt
+  \centerline{\byline\AuthorName}\vskip5pt
+  \centerline{\it\Affiliation}\vskip6pt
+  \centerline{\smallface\PaperDate}\vskip15pt}
+\def\summarytext#1{\begingroup\smallface\baselineskip=13.6pt
+  \leftskip=20pt\rightskip=20pt\noindent{\smallbold Abstract.}\hskip5pt #1\par\endgroup}
+\def\keywords#1{\begingroup\smallface\baselineskip=13.5pt
+  \leftskip=20pt\rightskip=20pt\noindent{\smallitalic Keywords.}\hskip5pt #1\par\endgroup}
+\def\cert#1#2{\par\nointerlineskip\vskip3pt\hbox to \hsize{\smallbold #1 bins\hfill\smallface #2 exchanges}}
+\def\linecode#1{\nointerlineskip\vskip0.65pt\hbox{\linesfont\strutcode #1}}
+\def\strutcode{\vrule height 5.9pt depth 1.9pt width 0pt}
+\def\codeline#1{\nointerlineskip\vskip3pt\hbox{\hskip18pt\smallmono\strutcode #1}}
+\def\bibentry#1#2{\par\begingroup\smallface\baselineskip=13.5pt\rightskip=0pt plus 2em\hangindent=21pt\noindent\hbox to 21pt{[#1]\hfil}#2\par\endgroup}
+\def\row#1#2#3#4#5#6#7#8{\par\nointerlineskip\vskip4pt\hbox to \hsize{\resultcell{#1}{#2}\hfil\resultcell{#3}{#4}\hfil\resultcell{#5}{#6}\hfil\resultcell{#7}{#8}}}
+\def\resultcell#1#2{\hbox to 94pt{\hskip6pt\smallface\hbox to 29pt{\hfil #1}\hfill\hbox to 38pt{\hfil #2}\hskip8pt}}
+\def\tableline{\par\vskip4pt\hrule height .45pt\vskip1pt}
+\def\url#1{\hfil\break{\smallmono #1}}
+\def\captiontext#1{\par\vskip5pt\centerline{\smallface #1}\vskip3pt}
+\hsize=452pt \vsize=662pt \hoffset=9pt \voffset=-27pt
+\body \parfillskip=0pt plus 1fil \baselineskip=15pt
+\parskip=4.5pt \parindent=0pt \lineskip=1.5pt \lineskiplimit=1pt
+\abovedisplayskip=6pt \belowdisplayskip=6pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+\pretolerance=1600 \tolerance=2500 \emergencystretch=18pt
+\hbadness=1800 \vbadness=10000 \topskip=12pt
+\count0=1
+\output={\shipout\vbox{\offinterline
+\ifnum\count0=1 \vskip13pt\else
+\hbox to \hsize{\smallitalic\PaperTitle\hfill\smallface\AuthorName}
+\vskip5pt\hrule height .35pt\vskip14pt\fi
+\box255\vskip17pt\centerline{\smallface\the\count0}}
+\global\advance\count0 by1}
+\def\break{\penalty-10000 }\def\offinterline{\baselineskip=-1000pt\lineskip=0pt\lineskiplimit=1000pt}
+\special{papersize=8.5in,11in}
+\special{pdf:docinfo << /Title (\PaperTitle: \PaperSubtitle) /Author (\AuthorName) /Subject (Combinatorics, OEIS A013927) /Keywords (adjacent transpositions, reduced words, permutation sorting) >>}
+\def\nobreak{\penalty10000 }
+\def\ {\hskip 3pt }
+\def\hfill{\hskip 0pt plus 1fill }
+\def\nointerlineskip{\prevdepth=-1000pt }
+\def\textendash{–}
+\XeTeXgenerateactualtext=1

@@ -1,0 +1,9 @@
+sh build | grep -v "FEFF" | head -8
+swift -module-cache-path mod copy.swift
+cd ../../winkler-pairs
+python3 - <<'PY'
+import pypdf,pdfplumber
+for x in (pypdf.PdfReader('winkler-pairs.pdf').pages[1].extract_text(),pdfplumber.open('winkler-pairs.pdf').pages[1].extract_text(x_tolerance=1)):
+ print([line for line in x.splitlines() if '₂' in line or 'α' in line])
+PY
+pdftoppm -scale-to 3960 -f 2 -l 2 -singlefile -x 1150 -y 2360 -W 760 -H 185 -png winkler-pairs.pdf ../work/revision/math

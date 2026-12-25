@@ -1,0 +1,18 @@
+set -e
+python3 edit.py
+cd ../../winkler-pairs
+sh offline/build.sh > ../work/edits/log 2>&1 || { tail -24 ../work/edits/log;exit 1; }
+grep -Ei 'overfull|underfull|missing character|warning: main.tex|special |ignored' ../work/edits/log|head -12
+pdfinfo winkler-pairs.pdf |grep Pages
+python3 - <<'PY'
+from pypdf import PdfReader
+from pypdfium2 import PdfDocument
+p='winkler-pairs.pdf'
+f=PdfReader(p);d=PdfDocument(p)
+for i,page in enumerate(f.pages):
+ t=page.extract_text()
+ print(i+1,t[-48:].strip().replace('\n',' '))
+ if i==1 or i==3:
+  print([s for s in d[i].get_textpage().get_text_bounded().splitlines() if 'α' in s or 'J ' in s])
+  s=page.get_contents().get_data();a=s.find(b'FEFF0073005F');print(s[a-25:a+255] if a>=0 else '')
+PY

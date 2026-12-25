@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes"
+type: software
+authors:
+  - family-names: "Vaid"
+    given-names: "Krishiv"
+    affiliation: "University of Waterloo"
+preferred-citation:
+  type: unpublished
+  title: "Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes"
+  authors:
+    - family-names: "Vaid"
+      given-names: "Krishiv"
+      affiliation: "University of Waterloo"
+  year: 2026
+  month: 12
+  notes: "Preprint, 21 December 2026. OEIS A013927."

@@ -1,0 +1,104 @@
+% Small XeTeX typesetting layer used only by the offline build on macOS.
+\catcode64=11
+\font\body="STIX Two Text/OT:-liga;-clig" at 11.55pt
+\font\it="Times New Roman Italic" at 11.55pt
+\font\bf="Times New Roman Bold" at 11.55pt
+\font\mono="Menlo" at 9.7pt
+\font\smallmono="Menlo" at 8.3pt
+\font\linesfont="Menlo" at 8pt
+\font\smallface="STIX Two Text/OT:-liga;-clig" at 10.2pt
+\font\smallbold="Times New Roman Bold" at 10.2pt
+\font\smallitalic="Times New Roman Italic" at 10.2pt
+\font\heading="Times New Roman Bold" at 16.4pt
+\font\subhead="Times New Roman Bold" at 12.5pt
+\font\titleface="Times New Roman Bold" at 23pt
+\font\subtitleface="Times New Roman" at 17pt
+\font\byline="STIX Two Text/OT:-liga;-clig" at 14pt
+\font\mathface="STIX Two Math/OT" at 11.55pt
+\font\maths="STIX Two Math/OT" at 8.4pt
+\font\matht="STIX Two Math/OT" at 6.6pt
+\font\its="Times New Roman Italic" at 8.4pt
+\font\itt="Times New Roman Italic" at 6.6pt
+\def\setfonts#1{\textfont#1=\mathface \scriptfont#1=\maths \scriptscriptfont#1=\matht}
+\setfonts0\setfonts2\setfonts3
+\textfont1=\it \scriptfont1=\its \scriptscriptfont1=\itt
+\count11=65
+\def\loop{\ifnum\count11<91 \XeTeXmathcode\count11=7 1 \count11 \advance\count11 by1 \expandafter\loop\fi}
+\loop \count11=97
+\def\loop{\ifnum\count11<123 \XeTeXmathcode\count11=7 1 \count11 \advance\count11 by1 \expandafter\loop\fi}
+\loop
+\thinmuskip=3mu \medmuskip=4mu plus 2mu minus 2mu \thickmuskip=5mu plus 2mu
+\XeTeXmathcode61=3 0 61 \XeTeXmathcode45=2 0 8722 \XeTeXmathcode43=2 0 43
+\XeTeXmathcode60=3 0 60 \XeTeXmathcode62=3 0 62 \XeTeXmathcode44=6 0 44
+\XeTeXmathcode40=4 0 40 \XeTeXmathcode41=5 0 41
+\def\le{\XeTeXmathchar 3 0 "2264 }\let\leq\le
+\def\ge{\XeTeXmathchar 3 0 "2265 }\let\geq\ge
+\def\ne{\XeTeXmathchar 3 0 "2260 }
+\def\in{\XeTeXmathchar 3 0 "2208 }
+\def\to{\XeTeXmathchar 3 0 "2192 }
+\def\mapsto{\XeTeXmathchar 3 0 "21A6 }
+\def\equiv{\XeTeXmathchar 3 0 "2261 }
+\def\mid{\XeTeXmathchar 3 0 "2223 }
+\def\cdot{\XeTeXmathchar 2 0 "22C5 }
+\def\times{\XeTeXmathchar 2 0 "00D7 }
+\def\ldots{…}\def\cdots{⋯}
+\def\lceil{⌈}\def\rceil{⌉}\def\lfloor{⌊}\def\rfloor{⌋}
+\def\Delta{Δ}\def\ell{ℓ}\def\alpha{α}\def\beta{β}
+\def\{{\XeTeXmathchar 4 0 123 }\def\}{\XeTeXmathchar 5 0 125 }
+\def\max{\mathop{\mathrm{max}}\nolimits}
+\def\min{\mathop{\mathrm{min}}\nolimits}
+\def\mathrm#1{{\fam0 #1}}
+\def\quad{\hskip 1em}\def\qquad{\hskip 2em}\def\,{\mskip3mu}
+\def\textbf#1{{\bf #1}}\def\emph#1{{\it #1}}\def\texttt#1{{\mono #1}}
+\def\_{\char95 }\def\&{\char38 }\def\%{\char37 }
+\def\[#1\]{$$#1$$}
+\def\begin#1{}\let\finish\end\def\end#1{\par\vfill\penalty-10000\finish}
+\def\newpage{\par\vfill\penalty-10000}
+\def\papersection#1{\par\penalty-100\vskip 11pt{\heading #1\par}\nobreak\vskip4pt}
+\def\papersubsection#1{\par\vskip7pt{\subhead #1\par}\nobreak}
+\def\claim#1{\par\vskip3pt\noindent{\bf #1.}\hskip6pt\ignorespaces}
+\def\proofhead{\par\noindent{\it Proof.}\hskip6pt\ignorespaces}
+\def\qend{\unskip\nobreak\hskip 6pt plus 1fill\hbox{$□$}\par}
+\def\centerline#1{\hbox to \hsize{\hfil #1\hfil}}
+\def\paperhead{\vskip2pt\centerline{\titleface\PaperTitle}\vskip7pt
+  \centerline{\subtitleface\PaperSubtitle}\vskip15pt
+  \centerline{\byline\AuthorName}\vskip5pt
+  \centerline{\it\Affiliation}\vskip6pt
+  \centerline{\smallface\PaperDate}\vskip15pt}
+\def\summarytext#1{\begingroup\smallface\baselineskip=13.6pt
+  \leftskip=20pt\rightskip=20pt\noindent{\smallbold Abstract.}\hskip5pt #1\par\endgroup}
+\def\keywords#1{\begingroup\smallface\baselineskip=13.5pt
+  \leftskip=20pt\rightskip=20pt\noindent{\smallitalic Keywords.}\hskip5pt #1\par\endgroup}
+\def\cert#1#2{\par\nointerlineskip\vskip3pt\hbox to \hsize{\smallbold #1 bins\hfill\smallface #2 exchanges}}
+\def\linecode#1{\nointerlineskip\vskip0.65pt\hbox{\linesfont\strutcode #1}}
+\def\strutcode{\vrule height 5.9pt depth 1.9pt width 0pt}
+\def\codeline#1{\nointerlineskip\vskip3pt\hbox{\hskip18pt\smallmono\strutcode #1}}
+\def\bibentry#1#2{\par\begingroup\smallface\baselineskip=13.5pt\rightskip=0pt plus 2em\hangindent=21pt\noindent\hbox to 21pt{[#1]\hfil}#2\par\endgroup}
+\def\row#1#2#3#4#5#6#7#8{\par\nointerlineskip\vskip4pt\hbox to \hsize{\resultcell{#1}{#2}\hfil\resultcell{#3}{#4}\hfil\resultcell{#5}{#6}\hfil\resultcell{#7}{#8}}}
+\def\resultcell#1#2{\hbox to 94pt{\hskip6pt\smallface\hbox to 29pt{\hfil #1}\hfill\hbox to 38pt{\hfil #2}\hskip8pt}}
+\def\tableline{\par\vskip4pt\hrule height .45pt\vskip1pt}
+\def\url#1{\hfil\break{\smallmono #1}}
+\def\captiontext#1{\par\vskip5pt\centerline{\smallface #1}\vskip3pt}
+\hsize=452pt \vsize=662pt \hoffset=9pt \voffset=-27pt
+\body \parfillskip=0pt plus 1fil \baselineskip=15pt
+\parskip=4.5pt \parindent=0pt \lineskip=1.5pt \lineskiplimit=1pt
+\abovedisplayskip=6pt \belowdisplayskip=6pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+\pretolerance=1600 \tolerance=2500 \emergencystretch=18pt
+\hbadness=1800 \vbadness=10000 \topskip=12pt
+\count0=1
+\output={\shipout\vbox{\offinterline
+\ifnum\count0=1 \vskip13pt\else
+\hbox to \hsize{\smallitalic\PaperTitle\hfill\smallface\AuthorName}
+\vskip5pt\hrule height .35pt\vskip14pt\fi
+\box255\vskip17pt\centerline{\smallface\the\count0}}
+\global\advance\count0 by1}
+\def\break{\penalty-10000 }\def\offinterline{\baselineskip=-1000pt\lineskip=0pt\lineskiplimit=1000pt}
+\special{papersize=8.5in,11in}
+\special{pdf:docinfo << /Title (\PaperTitle: \PaperSubtitle) /Author (\AuthorName) /Subject (Combinatorics, OEIS A013927) /Keywords (adjacent transpositions, reduced words, permutation sorting) >>}
+\def\nobreak{\penalty10000 }
+\def\ {\hskip 3pt }
+\def\hfill{\hskip 0pt plus 1fill }
+\def\nointerlineskip{\prevdepth=-1000pt }
+\def\textendash{–}
+\XeTeXgenerateactualtext=1

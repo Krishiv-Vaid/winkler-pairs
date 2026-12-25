@@ -1,0 +1,23 @@
+ int pmax=0;
+ int pos[90];int minr[90];minr[r+1]=100;
+ for(int i=r;i>=l;i--) {pos[a[i]]=i;minr[i]=min(a[i],minr[i+1]);}
+ for(int i=l;i<=r;i+=2){
+  int x=a[i],y=a[i+1];
+  if(x<pmax||y>minr[i+2]){
+   if(y>pmax&&x<minr[i+2])return false;
+  }
+  pmax=max(pmax,y);
+ }
+ int rev[90];
+ for(int i=l;i<=r;i+=2){
+  int x=pos[i+1],y=pos[i];
+  rev[i]=x%2?x+1:x-1;rev[i+1]=y%2?y+1:y-1;
+ }
+ if(rev[l]==l||rev[r]==r)return false;
+ pmax=0;
+ for(int i=r;i>=l;i--)minr[i]=min(rev[i],minr[i+1]);
+ for(int i=l;i<=r;i+=2){
+  int x=rev[i],y=rev[i+1];
+  if(y>pmax&&x<minr[i+2]&&(x!=i||y!=i+1))return false;
+  pmax=max(pmax,y);
+ }

@@ -1,0 +1,83 @@
+% Standard build: pdflatex main.tex twice. The bibliography and data are inline.
+% The alternate branch supports an offline XeTeX build on macOS.
+\def\AuthorName{AUTHORNAME}
+\def\Affiliation{University of Waterloo}
+\def\PaperDate{21 December 2026}
+\def\PaperTitle{Sorting Pairs in Bins}
+\def\PaperSubtitle{Exact Values Through 39 and a Recurrence for Odd Sizes}
+\ifdefined\documentclass
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.08in,headheight=14pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,fancyhdr}
+\usepackage{mathptmx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\PaperTitle: \PaperSubtitle},pdfauthor={\AuthorName},
+  pdfsubject={Combinatorics, OEIS A013927},pdfkeywords={adjacent transpositions, reduced words, permutation sorting}}
+\title{\PaperTitle\\[3pt]\large\PaperSubtitle}
+\author{\AuthorName\\\small\itshape\Affiliation}
+\date{\PaperDate}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\PaperTitle}
+\fancyhead[R]{\small\AuthorName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\paperhead}{\thispagestyle{plain}\begingroup
+  \centering\setlength{\parskip}{0pt}
+  {\LARGE\bfseries\PaperTitle\par}\vskip4pt
+  {\Large\PaperSubtitle\par}\vskip12pt
+  {\large\AuthorName\par}\vskip2pt
+  {\itshape\Affiliation\par}\vskip4pt
+  {\small\PaperDate\par}\endgroup\vskip10pt}
+\newcommand{\summarytext}[1]{\begingroup\small\leftskip=20pt\rightskip=20pt
+  \noindent\textbf{Abstract.}\enspace #1\par\endgroup}
+\newcommand{\keywords}[1]{\begingroup\small\leftskip=20pt\rightskip=20pt
+  \noindent\emph{Keywords.}\enspace #1\par\endgroup}
+\newcommand{\papersection}[1]{\section*{#1}}
+\newcommand{\papersubsection}[1]{\par\addvspace{8pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\claim}[1]{\par\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofhead}{\par\emph{Proof.}\enspace\ignorespaces}
+\newcommand{\qend}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\cert}[2]{\par\nointerlineskip\vskip4pt\hbox to \linewidth{\small\bfseries #1 bins\hfill\normalfont\small #2 exchanges}}
+\newcommand{\linecode}[1]{\nointerlineskip\vskip1pt\hbox{\ttfamily\fontsize{8.5}{10}\selectfont\vrule height 6pt depth 2pt width 0pt #1}}
+\newcommand{\codeline}[1]{\nointerlineskip\vskip2.5pt\hbox{\footnotesize\ttfamily\vrule height 6pt depth 2pt width 0pt #1}}
+\newcommand{\bibentry}[2]{\par\begingroup\small\hangindent=21pt\noindent\makebox[21pt][l]{[#1]}#2\par\endgroup}
+\newcommand{\resultcell}[2]{\hbox to 94pt{\hskip6pt\small\hbox to 29pt{\hfil #1}\hfill\hbox to 38pt{\hfil #2}\hskip8pt}}
+\newcommand{\row}[8]{\par\nointerlineskip\vskip4pt\hbox to \linewidth{\resultcell{#1}{#2}\hfil\resultcell{#3}{#4}\hfil\resultcell{#5}{#6}\hfil\resultcell{#7}{#8}}}
+\newcommand{\tableline}{\par\vskip4pt\hrule height .45pt\vskip1pt}
+\newcommand{\captiontext}[1]{\par{\small\centering #1\par}}
+\else
+\input offline.tex
+\fi
+\begin{document}
+\paperhead
+\summarytext{We determine the minimum number of adjacent exchanges needed to reverse a row of $n$ bins containing two identical cards each, for every $n$ through 39. More generally, when $n\ge 2$ and the odd part of $n-1$ is at most 37, the minimum is $\lceil n(2n-1)/3\rceil$ except at $n=6$, where it is 23. We show that an optimal solution can begin with a complete sweep. It follows that the excess over the lower bound cannot increase under $m\mapsto 2m-1$. The proof combines this recurrence with 19 explicit certificates and a finite exclusion at six bins.}
+
+\keywords{Adjacent transpositions, reduced words, permutation sorting, OEIS A013927.}
+
+\papersection{1\quad Introduction}
+In Winkler's puzzle [1, 2], bin $i$ starts with two copies of card $i$. A move exchanges one card from each of two adjacent bins. Let $a(n)$ be the minimum number of moves needed to reverse the order of the bins. The order within each bin is immaterial.
+
+The sequence is OEIS A013927 [3]. Ito, Teruyama and Yoshida [4] gave a recursive algorithm using fewer than $2n^2/3$ moves and proved optimality for $n=2^j+1$. Strehler [5] supplied certificates for 9 through 23, 25 and 27, listing 24 as the first open size in that preprint. We give a 376-move solution at 24 and prove it optimal.
+
+\claim{Theorem 1} For $n\ge 2$, write $n-1=q\cdot 2^j$ with $q$ odd and $j\ge 0$. If $q\le 37$ and $n\ne 6$, then
+\[
+ a(n)=B(n)=\lceil n(2n-1)/3\rceil.
+\]
+Moreover, $a(1)=0$ and $a(6)=23$. These cases determine every term through 39.
+
+\tableline
+\row{Bins}{Moves}{Bins}{Moves}{Bins}{Moves}{Bins}{Moves}
+\tableline
+\row{24}{376}{28}{514}{32}{672}{36}{852}
+\row{25}{409}{29}{551}{33}{715}{37}{901}
+\row{26}{442}{30}{590}{34}{760}{38}{950}
+\row{27}{477}{31}{631}{35}{805}{39}{1001}
+\tableline
+\captiontext{Table 1. Exact minima for 24 through 39 bins.}
+
+The first size outside Theorem 1 is 40. The conjecture that 6 is the only exception for $n\ge 2$ remains unresolved. Theorem 5 and the certificate for 11 reduce it to the even sizes.
+

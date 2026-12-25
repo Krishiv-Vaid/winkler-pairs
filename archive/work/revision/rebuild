@@ -1,0 +1,7 @@
+set -e
+python3 revise.py "$(cat author)"
+cd ../../winkler-pairs
+sh offline/build.sh > ../work/revision/log 2>&1 || { tail -32 ../work/revision/log;exit 1; }
+grep -Ei 'overfull|underfull|missing character|warning: main.tex' ../work/revision/log|head -20
+pdfinfo winkler-pairs.pdf |head -16
+pdftoppm -scale-to 970 -png winkler-pairs.pdf ../work/revision/p

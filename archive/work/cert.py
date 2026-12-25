@@ -1,0 +1,5 @@
+exec(open('odd.py').read().split('print(')[0])
+for i in map(int,open('mid'+str(n)).read().split()):m(i)
+for j in range(n-1,1,-1):r((j+1)//2,j)
+assert b==[[i,i] for i in range(1,n+1)] and len(p)*3==n*(2*n-1)
+print(n,len(p))

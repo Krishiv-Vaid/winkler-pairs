@@ -1,0 +1,6 @@
+import sys
+from functools import lru_cache
+
+# The character at index i stands for boundary i (one-based).
+DIGITS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+SEEDS = {

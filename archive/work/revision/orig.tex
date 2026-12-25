@@ -1,0 +1,341 @@
+% Standalone LaTeX manuscript. Build with pdflatex twice or latexmk -pdf.
+% The offline branch is only used with a minimal local XeTeX format.
+\ifdefined\documentclass
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.07in,headheight=15pt,headsep=15pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[hidelinks,pdftitle={Sorting pairs in bins: exact values through 39}]{hyperref}
+\definecolor{ink}{RGB}{9,50,73}
+\definecolor{teal}{RGB}{5,97,97}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}SORTING PAIRS IN BINS}
+\fancyhead[R]{\small\sffamily OEIS A013927}
+\fancyfoot[L]{\footnotesize\sffamily\textcolor{teal}{PREPRINT}\quad 20 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\paperhead}[3]{\par{\small\sffamily\textcolor{teal}{\textbf{RESEARCH NOTE}\quad /\quad DISCRETE MATHEMATICS}\hfill #3\par}
+\vspace{10pt}{\LARGE\bfseries\color{ink}#1\par}{\large #2\par}\vspace{9pt}\hrule\vspace{6pt}}
+\renewcommand{\section}[1]{\par\addvspace{11pt}{\Large\bfseries\color{ink}#1\par}\nobreak}
+\renewcommand{\subsection}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\claim}[1]{\par\textcolor{ink}{\textbf{#1.}}\quad\ignorespaces}
+\newcommand{\proofhead}{\par\emph{Proof.}\quad\ignorespaces}
+\newcommand{\qend}{\unskip\nobreak\hfill\textcolor{teal}{$\blacksquare$}\par}
+\newcommand{\cert}[2]{\par\nointerlineskip\vskip3pt\hbox to \linewidth{\footnotesize\sffamily\textcolor{teal}{\bfseries #1 bins}\hfill #2 exchanges}}
+\newcommand{\linecode}[1]{\nointerlineskip\vskip1pt\hbox{\ttfamily\fontsize{8.5}{10}\selectfont\vrule height 6pt depth 2pt width 0pt #1}}
+\newcommand{\codeline}[1]{\nointerlineskip\vskip2.5pt\hbox{\footnotesize\ttfamily\vrule height 6pt depth 2pt width 0pt #1}}
+\newcommand{\bibentry}[2]{\par\hangindent=24pt\noindent\makebox[24pt][l]{\sffamily\small\textcolor{teal}{[#1]}}#2\par}
+\newcommand{\cell}[2]{\hbox to 96pt{\hskip 8pt\small\sffamily #1\hfil\bfseries #2\hskip 8pt}}
+\newcommand{\row}[8]{\par\nointerlineskip\vskip3pt\hbox to \linewidth{\cell{#1}{#2}\hfil\cell{#3}{#4}\hfil\cell{#5}{#6}\hfil\cell{#7}{#8}}}
+\newcommand{\tableline}{\par\vskip5pt\hrule height .45pt\vskip3pt}
+\newcommand{\captiontext}[1]{\par{\small\sffamily #1\par}}
+\else
+\input offline.tex
+\fi
+\begin{document}
+\paperhead{Sorting pairs in bins}{Exact values through 39 and a recurrence for odd sizes}{20 December 2026}
+
+\subsection{Abstract}
+We determine the minimum number of adjacent exchanges needed to reverse a row of paired cards for every size through 39. More generally, if the odd part of $n-1$ is at most 37, the minimum for $n\ge 2$ is $\lceil n(2n-1)/3\rceil$, except at $n=6$, where it is 23. The proof combines explicit boundary sequences with a normal form for optimal solutions. By putting a complete sweep first, we show that the excess above the lower bound cannot increase under $m\mapsto 2m-1$. We give a reduced-word formulation, two finite exclusions at six bins, and all the certificates needed for the infinite families.
+
+\section{1\quad The problem and the result}
+Bin $i$ initially holds two copies of card $i$. A move exchanges one card from each of two neighboring bins. The objective is to reverse the order of the bins. The order within a bin is immaterial. Let $a(n)$ denote the minimum number of moves. For example, reversing two bins requires both copies of the first card to travel right, so $a(2)=2$.
+
+Winkler posed this puzzle [1, 2]. Its minimum is recorded as OEIS A013927 [3]. Ito, Teruyama and Yoshida [4] gave a recursive construction using fewer than $2n^2/3$ moves and proved optimality for $n=2^j+1$. Strehler [5] supplied certificates for 9 through 23, 25 and 27, identifying 24 as the first unresolved size in that preprint. Here, 24 bins require exactly 376 moves.
+
+\claim{Theorem 1} For $n\ge 2$ write $n-1=q\cdot 2^j$ with $q$ odd and $j\ge 0$. If $q\le 37$, then
+\[
+ a(n)=B(n)=\lceil n(2n-1)/3\rceil \qquad (n\ne 6).
+\]
+Also $a(1)=0$ and $a(6)=23$. In particular this gives every term through 39.
+
+\tableline
+\row{Bins}{Moves}{Bins}{Moves}{Bins}{Moves}{Bins}{Moves}
+\row{24}{376}{28}{514}{32}{672}{36}{852}
+\row{25}{409}{29}{551}{33}{715}{37}{901}
+\row{26}{442}{30}{590}{34}{760}{38}{950}
+\row{27}{477}{31}{631}{35}{805}{39}{1001}
+\tableline
+\captiontext{Table 1. Exact minima for 24 through 39. Each pair of columns is read vertically.}
+
+The first size outside the theorem is 40. The conjecture that 6 is the only exception for $n\ge 2$ remains open here. Theorem 5 and the word at 11 reduce it to even sizes.
+
+\newpage
+\section{2\quad From exchanges to reduced words}
+Relabel each card by its destination, so the starting labels decrease and the desired labels increase. A boundary $i$ separates bins $i$ and $i+1$. A boundary word records only the indices at which exchanges occur. The following rule recovers an optimal choice of cards.
+
+\claim{Lemma 2 (greedy replay)} For any solving word, exchange the largest label on the left with the smallest on the right whenever the former exceeds the latter. Skip the boundary otherwise. This replay solves the puzzle. A shortest word has no skipped boundary.
+
+\proofhead Fix a threshold $t$ and let $F_i$ count the labels greater than $t$ among the first $i$ bins, with $F_0=0$. Only $F_i$ can change at boundary $i$. The greedy rule assigns it the value
+\[
+ \max\{ F_{i-1}, F_{i+1}-2, F_i-1\}.
+\]
+Indeed, it decreases by one precisely when the left bin has a label above the threshold and the right bin has a label at or below it. Otherwise one of the first two terms equals $F_i$.
+
+Every other exchange gives at least this value. The first term counts untouched bins, the second uses the capacity of the right bin, and the third bounds the change. The maximum is nondecreasing in all three arguments. By induction the greedy prefix counts never exceed those of the original replay. At its end the original replay minimizes each prefix count, so equality holds for every threshold and prefix. These counts determine every bin. A skip in a shortest word would give a shorter solution.\qend
+
+\subsection{A block of at most three adjacent transpositions}
+Start with distinct ranks $2n,2n-1,\ldots,1$. Ranks $2i-1$ and $2i$ both represent destination $i$. The positions in bin $i$ are $2i-1$ and $2i$. Write $s_k$ for the transposition of positions $k$ and $k+1$. Read a block from left to right in time, with both exponents in $\{ 0,1\}$.
+\[
+ s_{2i}\quad s_{2i-1}^{\alpha}\quad s_{2i+1}^{\beta}.
+\]
+The first transposition exchanges cards. The other two reorder the touched bins for free. The full block $P_i$ has both exponents one and acts by
+\[
+ (a,b\mid c,d)\ \mapsto\ (c,a\mid d,b).
+\]
+
+\claim{Proposition 3} For $n\ge 2$, $a(n)$ is the fewest such blocks in a reduced expression for reversal of $2n$ ranks. Here reduced means that every adjacent transposition removes one inversion from the descending start.
+
+\proofhead Any such factorization gives a legal solution. Conversely, replay a shortest word by Lemma 2. Keep the ranks in each touched bin increasing. An untouched bin has two copies of the same label, so either rank can represent the moving card. The middle transposition therefore swaps inverted ranks. Sort the two resulting pairs, swapping only inverted pairs. Every bin is touched, since a card traveling from the first bin to the last visits all bins. The final ranks are increasing, and every transposition used removed one inversion.\qend
+
+\newpage
+\section{3\quad Lower bound and opening sweep}
+The descending list has $n(2n-1)$ inversions. Proposition 3 gives Winkler's lower bound $a(n)\ge B(n)$ immediately. It also specifies how much freedom remains in a word of optimal length when the bound is attained. Out of the two optional transpositions per block, the total number omitted must be
+\[
+ 3B(n)-n(2n-1).
+\]
+It is zero for $n$ congruent to 0 or 2 modulo 3 and two for $n$ congruent to 1. In the latter case both omissions may occur in one block. This distinction matters when reusing a solution at a larger size.
+
+\subsection{Putting a complete sweep first}
+A sweep across $m$ bins uses the boundaries $1,2,\ldots,m-1$ in that order. We now show why requiring a sweep at the beginning does not increase the optimum.
+
+\claim{Lemma 4 (opening sweep)} For every $m\ge 2$ there is a shortest solution beginning with the unmodified blocks $P_1,\ldots,P_{m-1}$. After that sweep, the remaining instructions may be fixed slot exchanges and free reorderings within bins.
+
+\proofhead Use Lemma 2 and realize each exchange as a transposition of two physical slots without reordering the slots. Distinguish the two copies of the maximum destination $m$. Track the first one to leave bin 1, favoring this copy when both are available to go right. It cannot move left because every exchange is strictly improving. While it occupies bin $j<m$, the next use of boundary $j$ must advance it. Its successive slots $c_1,\ldots,c_m$ thus determine the sweep $C$ of transpositions $(c_j,c_{j+1})$.
+
+During a wait at bin $j$, classify each other exchange by whether its boundary is less than $j$ or greater than $j$. A left exchange avoids $c_j$ and hence all future sweep transpositions. A right exchange is disjoint from every past sweep transposition. An earlier left exchange and a later right exchange also have disjoint supports because the tracked bin index never decreases. Include the exchanges after arrival in bin $m$ among the left exchanges.
+
+Commuting disjoint transpositions gives chronological order $A,C,B$, where $A$ collects the right exchanges and $B$ the left ones. Let $D$ map each initial slot to its final slot. With functions composed right to left, $D=BCA$. Consequently
+\[
+ (DAD^{-1})BC=D.
+\]
+The chronological order $C,B,DAD^{-1}$ has the same length and effect. Conjugation here maps every slot address through $D$. It preserves adjacency because $D$ maps each bin to its mirror bin.
+
+Order the starting slots so that $c_1$ is second and every other $c_j$ is first in its bin. The copies in a starting bin are interchangeable. Execute each sweep exchange as $P_j$, keeping the tracked copy second as it advances. Transport the later slot addresses through these free reorderings, and sort the copies within each bin at the end. This gives the stated form.\qend
+
+\newpage
+\section{4\quad Lifting a solution to an odd size}
+\claim{Theorem 5} For every $m\ge 2$,
+\[
+ a(2m-1)\le a(m)+(2m-1)(m-1).
+\]
+In particular, if $\Delta(m)=a(m)-B(m)$, then $\Delta(2m-1)\le\Delta(m)$.
+
+\proofhead Put $n=2m-1$. We adapt the triangular sweeps of [4, Section 2.2]. Write $R(i,b)$ for the chronological list $P_i,\ldots,P_{b-1}$. By Lemma 4, take a shortest word on $m$ bins in the form $R(1,m)U$. Fix every slot instruction in $U$, including the free reorderings, so the word sorts the distinct ranks. On $n$ bins perform
+\[
+ T\,U\,T^{\mathrm{rev}},\qquad T=R(1,n)R(2,n-1)\cdots R(m-1,m+1).
+\]
+Use $U$ only on bins 1 through $m$. In $T^{\mathrm{rev}}$ reverse the instruction list but still execute each instruction as $P_i$.
+
+For input pairs $(L_j,H_j)$, a sweep $R(i,b)$ carries $H_i$ to the right. It leaves $(L_{i+1},L_i)$ at $i$, $(L_{j+1},H_j)$ for $i<j<b$ and $(H_b,H_i)$ at $b$. Starting from descending ranks, after $t$ sweeps the still active pairs at $t<j\le n-t$ are therefore
+\[
+ (2(n-j-t+1),\,2(n-j)+1).
+\]
+This follows by induction, since each sweep shifts the first coordinates left by one in the interior and preserves the second coordinates there. Reading off the two endpoints at each sweep gives the following state $X$ after $T$.
+\[
+ X_j=(4(m-j),4(m-j)+2)\quad (j<m),\qquad X_m=(2,2m-1),
+\]
+\[
+ X_{m+r}=(n-2r,n+2r)\qquad (1\le r<m).
+\]
+
+Let $S$ interchange the two slots in every bin. Relabel each even rank $u$ by $2n+2-u$ and each odd rank $u$ by $2n-u$. Denote the relabeling composed with $S$ by $J$. It sends the descending list to the ascending list. Since $S P_i S=P_i^{-1}$ and relabeling commutes with position permutations, $J P_i J=P_i^{-1}$. Thus $Y=J(X)$ is precisely the state from which $T^{\mathrm{rev}}$ reaches the goal.
+
+The displayed formulas give $Y_j=X_j$ for $j>m$, while
+\[
+ Y_j=(4j-2,4j)\quad (j<m),\qquad Y_m=(2m-1,4m-2).
+\]
+Number the first $2m$ entries of $Y$ by position. In these numbers, $X_1$ is $(2m-2,2m)$, each $X_j$ for $1<j<m$ is $(2(m-j),2(m-j)+1)$, and $X_m$ is $(1,2m-1)$. This is exactly the state after $R(1,m)$ on the smaller descending list. Hence $U$ sends $X$ to $Y$.
+
+The lengths of the sweeps in $T$ sum to $m(m-1)$. The word has length $2m(m-1)+a(m)-(m-1)$. Subtracting the identity $B(2m-1)=B(m)+(2m-1)(m-1)$ proves the assertion, including when the ceiling rounds up.\qend
+
+\newpage
+\section{5\quad The finite certificates}
+\subsection{An example of the lift}
+For four bins a shortest boundary word is \texttt{1231231212}. The initial sweep uses the first three letters. At seven bins the three sweeps of $T$ use the boundary lists \texttt{123456}, \texttt{2345} and \texttt{34}. The two middle states from Theorem 5, written as ordered pairs, are
+\[
+ X=(12,14)\ (8,10)\ (4,6)\ (2,7)\ (5,9)\ (3,11)\ (1,13),
+\]
+\[
+ Y=(2,4)\ (6,8)\ (10,12)\ (7,14)\ (5,9)\ (3,11)\ (1,13).
+\]
+Numbering by positions in $Y$ changes the first four pairs of $X$ to $(6,8),(4,5),(2,3),(1,7)$. The last seven instructions of the four-bin solution sort them. The result costs $12+7+12=31$ exchanges, attaining $B(7)$.
+
+\subsection{How to check an upper bound}
+The appendices print the 19 words used as bases of the induction. Read each across successive lines using the digit alphabet given there. Start with the rank list $2s,\ldots,1$ for size $s$. At a boundary $i$, replace the four entries $(a,b,c,d)$ beginning at position $2i-1$ by
+\[
+ (\min(a,c),\max(a,c),\min(b,d),\max(b,d)).
+\]
+This exchanges $b$ with $c$ and sorts each resulting pair. Record whether either pair needed to be flipped relative to $P_i$. When lifting a word, carry these choices with it as fixed permutations. Recomputing them on different labels would require a separate justification.
+
+For each printed word the check gives the increasing list, exactly $B(s)$ letters and an initial sweep of full blocks. In particular the word for 24 has 376 letters, exhausting all $24\cdot47=1128$ inversions in triples. For 34 the word has 760 letters and two omissions, as $3\cdot760-34\cdot67=2$.
+
+\subsection{The six-bin exception}
+Greedy replay of \texttt{11232134543213254321432} sorts six bins in 23 moves. To rule out 22, use $6\cdot11=66$. Every block of a 22-move solution would be full by Proposition 3. From the descending list, enumerate all paths of 11 full blocks that lose three inversions per step. From the ascending list, enumerate 11 inverse blocks gaining three per step. Deduplicate lists at each depth. Both resulting sets have 3,302 elements, and their intersection is empty.
+
+For reproducibility, a forward step on $(a,b,c,d)$ requires $b>c$, $a>c$ and $b>d$. A backward step requires $a<b$, $c<d$ and $a<d$, and returns $(b,d,a,c)$. These inequalities test all three transpositions of the respective blocks. Any 22-step solution would supply a common midpoint, proving $a(6)=23$.
+
+\newpage
+\section{6\quad Proof of Theorem 1 and scope}
+\proofhead For odd $q\le37$ other than 5, the appendices give a certificate for $q+1$. Each attains the lower bound by the check in Section 5. Under $m\mapsto 2m-1$, the number $m-1$ doubles. Iterating Theorem 5 therefore gives equality for every $1+q\cdot 2^j$. Nonnegativity of the excess follows from Proposition 3.
+
+When $q=5$, the first size is 6. Its optimum is 23 by the separate exclusion. For $j\ge 1$ the size $1+5\cdot 2^j$ is obtained from the certified size 11 by $j-1$ lifts. A single bin needs no move. Finally $n-1\le38$ for $2\le n\le39$, so its largest possible odd part is 37.\qend
+
+\subsection{What the computation establishes}
+The constructive part uses 6,519 boundary symbols across the 19 base cases. The verifier also contains separate words at 31, 35, 41 and 57. They give respectively 631, 805, 1,107 and 2,147 moves. Theorem 1 covers each of these four sizes independently of those extra words.
+
+We also checked the exclusion for six bins directly in the original puzzle. At each of the five boundaries of a state of sorted pairs, try the improving greedy exchange when it exists. Cache the state together with the remaining number of steps. Starting with 22 steps, this procedure visits 516,753 distinct state and depth combinations and finds no solution. Lemma 2 makes the restriction to greedy exchanges sufficient.
+
+\subsection{Finding the words}
+We used sweeps to prescribe parts of the initial and final sequences, then searched for a connecting word. In a typical search, fix the starting slots of the middle stage and renumber their cards by their required positions at its end. Sorting that permutation completes the connection. If only full blocks remain, discard a transition unless it removes three inversions. Disjoint boundaries commute, which allows repeated orderings of the same exchanges to be avoided. When the ceiling leaves two omissions, we also tested blocks that omit internal transpositions.
+
+These searches were heuristic. A failed search does not exclude a shorter word. The upper bounds depend only on replaying the printed certificates. The six-bin exclusions use the exhaustive procedures described separately above.
+
+\subsection{The remaining question}
+For any odd $n>1$, replacing $n$ by $(n+1)/2$ repeatedly reaches an even size. If it reaches 6, the previous size was 11, which is already certified. Thus the conjecture for all $n\ge 2$ is equivalent to its restriction to even $n\ge 40$, given the present results. In particular $B(40)=1054$ is a lower bound. The arguments here do not establish that this value is attained.
+
+\newpage
+\section{7\quad Reproducibility}
+The accompanying Python scripts use only the standard library. Run these commands in the repository root. The second command prints one exchange per line, naming cards by their original bins. The third reads the actual words from the LaTeX appendices and checks the generated move lists separately.
+\par\vskip4pt
+\codeline{python3 winkler\_proof.py}
+\codeline{python3 winkler\_proof.py 24 --moves}
+\codeline{python3 audit.py}
+\vskip5pt
+
+The default run tests sizes 1 through 39, the 23 stored words and the first three lifts of each stored size, removing duplicates. The resulting 87 sizes reach 449 bins. The audit replays 879,034 printed exchanges and checks the final contents and move count at every size. For each size other than 1 and 6, it also expands the blocks and checks every inversion decrease. A seeded test exercises the sweep normalization in 1,055 cases, including tie choices and solving schedules containing redundant boundaries.
+
+The proof uses the finite bases, the six-bin exclusion and the arguments of Sections 2 through 4. The larger replays and randomized checks test the implementation. They cannot establish an induction step by sampling.
+
+\subsection{Data and authorship note}
+The repository contains the complete verification code, boundary words and a table of all 87 checked sizes. Discovery searches are unnecessary for checking the results. OpenAI Codex carried out the searches, drafted the proofs and manuscript, and wrote the verification code under human direction. This draft has not undergone independent peer review. The comparisons with previous work refer to the cited versions and make no claim of priority.
+
+\section{References}
+\bibentry{1}{Peter Winkler. \emph{Mathematical Puzzles: A Connoisseur's Collection}. A K Peters, Natick, MA, 2004. Sorting pairs in bins, pp. 143 and 149\textendash{}151.}
+
+\bibentry{2}{Douglas B. West. Sorting pairs in bins. REGS open problem page, 2008. \url{https://dwest.web.illinois.edu/regs/sortpair.html}}
+
+\bibentry{3}{OEIS Foundation Inc. Sequence A013927. \emph{The On-Line Encyclopedia of Integer Sequences}. \url{https://oeis.org/A013927}}
+
+\bibentry{4}{Hiro Ito, Junichi Teruyama and Yuichi Yoshida. An almost optimal algorithm for Winkler's sorting pairs in bins. \emph{Progress in Informatics} 9 (2012), 3\textendash{}7. \url{https://doi.org/10.2201/NiiPi.2012.9.2}}
+
+\bibentry{5}{Martin Strehler. Reversing piles of two cards by adjacent transpositions: values of OEIS A013927 up to $n=27$. Preprint, 7 December 2026. \url{https://arxiv.org/abs/2612.11309v1}}
+
+\newpage
+\section{A\quad Boundary certificates for 2 through 28}
+Each line continues the preceding line for the same size. Concatenate without spaces. Use the zero-based index in the alphabet below as the boundary index. \texttt{a} means 10 and \texttt{A} means 36. Zero is unused.
+\par\vskip4pt
+\codeline{0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ}
+\vskip4pt
+\cert{2}{2}
+\linecode{11}
+\cert{4}{10}
+\linecode{1231231212}
+\cert{8}{40}
+\linecode{1234567345621234534232165476543234546123}
+\cert{10}{64}
+\linecode{1234567891321457687654345678923456781234567823456754321432365465}
+\cert{11}{77}
+\linecode{123456789a124327654389567876543564549a876897876512345678912345678234567123465}
+\cert{12}{92}
+\linecode{123456789ab23456789a34567894567876215234356214532434235768765987654a9876543ba9876543271234}
+\linecode{56}
+\cert{14}{126}
+\linecode{123456789abcd1232435467856765ba98765434c5abcd9a98765bca7898767bab989a123456789abc123456789}
+\linecode{ab23456789a1234567893456784567213654}
+\cert{16}{166}
+\linecode{123456789abcdef3456789abcde456789abcd56789abc6789ab789aa4321354656789457632345678745632435}
+\linecode{43256978aba987cba9876dcba98765edcba987654fedcba98765431234567898abcde1234567}
+\cert{18}{210}
+\linecode{123456789abcdefgh23456789abcdefg3456789abcdef456789abcde56789abcd6789abc9ab89a321783243567}
+\linecode{4567898453243675654321234567563454387a9ba98cba987dcba9876edcba98765fedcba987654gfedcba9876}
+\linecode{543hgfedcba98765432b123456789a}
+\cert{20}{260}
+\linecode{123456789abcdefghij23456789abcdefghi3456789abcdefgh456789abcdefg56789abcdef6789abcde789abc}
+\linecode{d89abcba4321923456789a76543215465324367897865476567873243546542365987bacba9dcba98edcba987f}
+\linecode{edcba9876gfedcba98765hgfedcba987654ihgfedcba9876543jihgfedcba98765432b123456789a}
+\cert{22}{316}
+\linecode{123456789abcdefghijkl1876543421536765489876534768dcbaedcba9fedcba98gfedcba987hgfedcba9876i}
+\linecode{hgfedcba98765jihgfedcba987654kjihgfedcba9876543cdefghijklb23456789abcdefghijk123456789abcd}
+\linecode{efghijkihgfedcba987654321hgfedcba98765432gfedcba9876543fedcba987654edcba98765dcba9876cba98}
+\linecode{7ba98a9edcbjihgfedcbadefghijghifghefgdefedcbdc}
+\cert{24}{376}
+\linecode{123456789abcdefghijklmn23456789abcdefghijklm3456789abcdefghijkl456789abcdefghijk56789abcde}
+\linecode{fghij6789abcdefghi789abcdefgh89abcdefg9abcdefabcdedc54321b23456789abc987654321456789ab5678}
+\linecode{9a6789734562435456327879a6898754345652768b743456a98dcedcbfedcbagfedcba9hgfedcba98ihgfedcba}
+\linecode{987jihgfedcba9876kjihgfedcba98765lkjihgfedcba987654mlkjihgfedcba9876543nmlkjihgfedcba98765}
+\linecode{432d123456789abc}
+\cert{26}{442}
+\linecode{123456789abcdefghijklmnop2156789abcd6789abc987a9865437654356787654a9babc9878de654675a989ab}
+\linecode{a9cd87678bcba98567654a9bfegfedhgfedcihgfedcbjihgfedcbakjihgfedcba9lkjihgfedcba98mlkjihgfed}
+\linecode{cba987nmlkjihgfedcba9876onmlkjihgfedcba98765323456789abcdefghijklmnop123456789abcdefghijkl}
+\linecode{mno23456789abcdefghijklmnc123456789abmlkjihgfedcba987654321lkjihgfedcba98765432kjihgfedcba}
+\linecode{9876543jihgfedcba987654ihgfedcba98765hgfedcba9876gfedcba987fedcba98edcba9dcbaijklm}
+\cert{28}{514}
+\linecode{123456789abcdefghijklmnopqr56789abcde6789abcd789abc89ab9a67897654658765432345768789abcde65}
+\linecode{45f676a98978abcdabc9ab89a789678675654edcbagfhgfeihgfedjihgfedckjihgfedcblkjihgfedcbamlkjih}
+\linecode{gfedcba9nmlkjihgfedcba98onmlkjihgfedcba987ponmlkjihgfedcba9876qponmlkjihgfedcba98765345678}
+\linecode{9abcde123456789abcdefghijklmnopqrf23456789abcde123456789abcdefghijklmnopqfghijklmnoponmlkj}
+\linecode{ihgfedcba987654321nmlkjihgfedcba98765432mlkjihgfedcba9876543lkjihgfedcba987654kjihgfedcba9}
+\linecode{8765jihgfedcba9876ihgfedcba987hgfedcba98gfedcba9fedcbaedcbdclmno}
+\newpage
+\section{B\quad Boundary certificates for 30 through 38}
+Read these five words using the alphabet in Appendix A. The last word gives the base for $1+37\cdot 2^j$.
+\par\vskip6pt
+\cert{30}{590}
+\linecode{123456789abcdefghijklmnopqrst456789abcdefghijklmnopqrs56789abcdefghijklmnopqr6789abcdefghi}
+\linecode{jklmnopq789abcdefghijklmnop89abcdefghijklmno9abcdefghijklmnabcdefghijklmbcdefghijklcdefghi}
+\linecode{jkdefghijefghifghgabcb9878656da798978a9bacba9864735645645efdcba7876987653456edcba987867354}
+\linecode{b9acba98dcba987edcba9876fedcba98765123456789abcde23456789abcdfe1234567gfhgihgfedjihgfedckj}
+\linecode{ihgfedcblkjihgfedcbamlkjihgfedcba9nmlkjihgfedcba98onmlkjihgfedcba987ponmlkjihgfedcba9876qp}
+\linecode{onmlkjihgfedcba98765rqponmlkjihgfedcba987654srqponmlkjihgfedcba9876543tsrqponmlkjihgfedcba}
+\linecode{98765432feghijklmnopqrs123456789abcdefghijklmnopqr}
+
+\cert{32}{672}
+\linecode{123456789abcdefghijklmnopqrstuv256789abcdefghijklmnopqrstu6789abcdefghijklmnopqrst789abcde}
+\linecode{fghijklmnopqrs89abcdefghijklmnopqr9abcdefghijklmnopqabcdefghijklmnopbcdefghijklmnocdefghij}
+\linecode{klmndefghijklmefghijklfghijkghijhi1876543gfedcba9876543256789abcdefgh6789abcdefg789abcdef8}
+\linecode{9abcde9abcdabc789ab654765487659876589a789434765678769abcdefgbcdefabcdeh9abcdgf5a98978abcab}
+\linecode{9a897846765edcbijihkjihglkjihgfmlkjihgfenmlkjihgfedonmlkjihgfedcponmlkjihgfedcbqponmlkjihg}
+\linecode{fedcbarqponmlkjihgfedcba9srqponmlkjihgfedcba98tsrqponmlkjihgfedcba987utsrqponmlkjihgfedcba}
+\linecode{9876vutsrqponmlkjihgfedcba987653456789abcdefgh23456789abcdefg123456789abcdefghijklmnopqrst}
+\linecode{uhijklmnopqrst123456789abcdefghijklmnopqrs}
+\cert{34}{760}
+\linecode{123456789abcdefghijklmnopqrstuvwx456789abcdefghijklmnopqrstuvw56789abcdefghijklmnopqrstuv6}
+\linecode{789abcdefghijklmnopqrstu789abcdefghijklmnopqrst89abcdefghijklmnopqrs9abcdefghijklmnopqrabc}
+\linecode{defghijklmnopqbcdefghijklmnopcdefghijklmnodefghijklmnefghijklmfghijklghijkhijibcdca9b8a796}
+\linecode{8765456e7345f8697a89babcdcb9abg87edcfedcb6a987867545634567hba987659876gfedacba987654cbdcba}
+\linecode{9edcba98fedcba987123456789abcde23456789abcdhgfedcbba987654gfedcba9876534hg12345678ihjikjih}
+\linecode{gflkjihgfemlkjihgfednmlkjihgfedconmlkjihgfedcbponmlkjihgfedcbaqponmlkjihgfedcba9rqponmlkji}
+\linecode{hgfedcba98srqponmlkjihgfedcba987tsrqponmlkjihgfedcba9876utsrqponmlkjihgfedcba98765vutsrqpo}
+\linecode{nmlkjihgfedcba987654wvutsrqponmlkjihgfedcba9876543xwvutsrqponmlkjihgfedcba98765432hgijklmn}
+\linecode{opqrstuvw123456789abcdefghijklmnopqrstuv}
+\cert{36}{852}
+\linecode{123456789abcdefghijklmnopqrstuvwxyzcba987657898defcdba9bcdefghaba9cdecbadcbfgedcfede876543}
+\linecode{298786543765469abc87987654a98bab9acdbc7687989ab6afedcdfgh79efedcb8a9gfedcba98ihgfedcba9857}
+\linecode{65478ihgfedcba34567891jkjilkjihmlkjihgnmlkjihgfonmlkjihgfeponmlkjihgfedqponmlkjihgfedcrqpo}
+\linecode{nmlkjihgfedcbsrqponmlkjihgfedcbatsrqponmlkjihgfedcba9utsrqponmlkjihgfedcba98vutsrqponmlkji}
+\linecode{hgfedcba987wvutsrqponmlkjihgfedcba9876xwvutsrqponmlkjihgfedcba98765yxwvutsrqponmlkjihgfedc}
+\linecode{ba98765423456789abcdefghijklmnopqrstuvwxyz23456789abcdefgh123456789abcdefghijklmnopqrstuvw}
+\linecode{xyijklmnopqrstuvwxhijklmnopqrstuvwvutsrqponmlkjihgfedcba987654321utsrqponmlkjihgfedcba9876}
+\linecode{5432tsrqponmlkjihgfedcba9876543srqponmlkjihgfedcba987654rqponmlkjihgfedcba98765qponmlkjihg}
+\linecode{fedcba9876ponmlkjihgfedcba987onmlkjihgfedcba98nmlkjihgfedcba9mlkjihgfedcbalkjihgfedcbkjihg}
+\linecode{fedcjihgfedihgfehgfgonmlkjihmlkjipjqrstuvk}
+\cert{38}{950}
+\linecode{123456789abcdefghijklmnopqrstuvwxyzAB2654578967896785345678a9a34567897654ba9876543cbdcbaed}
+\linecode{cba9fedcba98gfedcba987hgfedcba9876ihgfedcba98765jihgfedcba987654kjihgfedcba987654312345678}
+\linecode{9ab12lkjmlkjinmlkjihonmlkjihgponmlkjihgfqponmlkjihgferqponmlkjihgfedsrqponmlkjihgfedctsrqp}
+\linecode{onmlkjihgfedcbutsrqponmlkjihgfedcbavutsrqponmlkjihgfedcba9wvutsrqponmlkjihgfedcba98xwvutsr}
+\linecode{qponmlkjihgfedcba987yxwvutsrqponmlkjihgfedcba9876zyxwvutsrqponmlkjihgfedcba98765Azyxwvutsr}
+\linecode{qponmlkjihgfedcba987654lmnopqrstuvwxyzABk3456789abcdefghijklmnopqrstuvwxyzA23456789abcdefg}
+\linecode{hijklmnopqrstuvwxyz123456789abcdefghijklmnopqrstuvwxyxwvutsrqponmlkjihgfedcba987654321wvut}
+\linecode{srqponmlkjihgfedcba98765432vutsrqponmlkjihgfedcba9876543utsrqponmlkjihgfedcba987654tsrqpon}
+\linecode{mlkjihgfedcba98765srqponmlkjihgfedcba9876rqponmlkjihgfedcba987qponmlkjihgfedcba98ponmlkjih}
+\linecode{gfedcba9onmlkjihgfedcbanmlkjihgfedcbmlkjihgfedclkjihgfedkjihgfejihgfihgqprstsuvuorwvntutxw}
+\linecode{vustsmrqrspqropqnopqrstsrqlutkmnoplmnopqrqsjklmnop}
+
+
+\end{document}

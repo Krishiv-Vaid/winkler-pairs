@@ -1,0 +1,236 @@
+"""Winkler's sorting pairs in bins | Certificates and a doubling lemma
+
+Run with Python 3. No external packages are needed.
+  python3 winkler_proof.py            Check all seeds, small cases and lifts.
+  python3 winkler_proof.py 24         Print the 376 one-based boundaries.
+  python3 winkler_proof.py 26 --moves Print the cards to exchange at each step.
+
+Problem
+-------
+Start with n bins in a row. Bin i contains two cards labelled i.
+One move exchanges one card from each of two adjacent bins.
+What is the minimum number a(n) of moves needed to reverse all bins?
+
+Scope
+-----
+The proof and certificates give the exact value for every n from 1 through MAXIMUM
+and for infinitely many larger n. The full conjecture remains unresolved
+here. For n >= 2 this covers exactly the sizes for which the odd
+part of n-1 is at most 31. The first size left undecided here is 34.
+The search that discovered the data is unnecessary for verification.
+
+Write B(n) = ceil(n(2n-1)/3). The claimed exact answers are 0 at n=1,
+23 at n=6, and B(n) at every n=1+(s-1)*2^j for s in SEEDS and j>=0.
+The finite part of the proof consists of the actual integer operations
+in this file. The induction for unbounded j is given below.
+
+Lower bound for n >= 2
+----------------------
+Name cards by destination, so labels start in descending order. Each
+cross-bin pair contributes 1 if inverted, 1/2 if equal, and 0 otherwise.
+The total must decrease by 2n(n-1). A swap affects the moving pair and
+the comparisons of each stationary card in the two bins with the card
+across from it. Comparisons with external bins are unchanged in total.
+Each of these three contributions decreases by at most 1.
+
+Ignore exchanges between equal cards. If a touched bin starts or ends a
+move with two identical cards, its stationary card has one tie in its
+before/after comparisons. This costs at least 1/2 of the possible gain.
+Both events cannot occur for that bin in the same swap. Every bin must
+first lose a matching pair and later regain one. This includes a middle
+bin as the end cards must pass through it. Thus 3 times the move count
+is at least 2n(n-1)+n, as required.
+
+At n=6 equality at 22 would force every move to achieve all its allowed
+gain. In particular, the moving left card must exceed the moving right
+card. Each stationary label must lie in the closed interval between
+them, since outside it the comparison gains nothing. Therefore only
+the largest left and smallest right labels can be exchanged. The first
+search in exclude_22 tries every such boundary at every step and rules
+out a solution. The 23-step witness is checked separately.
+
+Distinct slots
+--------------
+Represent bin j by positions 2j-1 and 2j. Initially they hold ranks
+2n,2n-1,...,1 in that order across the row. The two ranks 2i-1 and 2i
+represent the same destination i. It suffices to sort the distinct ranks.
+
+For a boundary i let P_i take (a,b | c,d) to (c,a | d,b). This exchanges
+b and c, with free reorderings inside the two bins. An instruction can
+also flip either resulting pair at no cost. The verifier records those
+flips when it decodes a seed. The decoded word permutes fixed slots,
+so it works with arbitrary objects substituted for the ranks.
+All seed words start with the unmodified sweep P_1,...,P_(s-1). Each
+seed is verified independently for its length, its slot permutation and
+its effect in the original puzzle.
+
+An equivalent reduced-word problem
+----------------------------------
+In fact for n >= 2 the minimum a(n) equals the minimum number of
+blocks in a reduced adjacent-transposition expression for the reversal
+of 2n distinct ranks, with these permitted blocks. Write s_j for the
+swap of positions j and j+1. A block performs, in chronological order,
+
+  s_(2i), optionally s_(2i-1), optionally s_(2i+1),    1 <= i < n.
+
+Reduced means that the total number of adjacent transpositions is
+n(2n-1), the inversion count of the descending list. Every expression
+of this kind sorts the original bins at one exchange per block.
+
+Conversely take a shortest solution and use its greedy replay, proved
+below. In an untouched bin the two ranks still have the same destination
+and either can represent its card. In a previously touched bin keep the
+ranks increasing. The middle swap therefore exchanges representatives
+of the largest left destination and smallest right destination. These
+are strictly inverted. Sort each resulting pair by an optional adjacent
+swap, only if inverted. All these transpositions decrease the distinct
+inversion count by one. Every bin has been touched at the end and its
+ranks are increasing. Thus the whole word is reduced and realizes the
+claimed equality. In particular, attainment of B(n) is equivalent to
+finding such a word with exactly 3B(n)-n(2n-1) optional swaps omitted.
+This number is zero for n congruent to 0 or 2 modulo 3 and two otherwise.
+
+For six bins the 22 blocks would therefore all have to be full P moves.
+The second independent exclusion, meet_six, enumerates all possible
+rank lists after 11 full moves from the descending start and after 11
+inverse moves from the ascending goal. It requires a change of three
+inversions at each step. The two sets of 3302 lists are disjoint.
+
+Doubling lemma
+--------------
+Suppose a word on m bins sorts all 2m ranks in B(m) exchanges and starts
+with that unmodified sweep. Allow arbitrary legal slot swaps and free
+internal reorderings after the sweep. Put n=2m-1. Let T perform, in increasing
+order of i=1,...,m-1, the sweep P_i,...,P_(n-i). Write U for the old word
+with its first sweep deleted. Apply T, then U on the first m bins, then
+the instructions of T in reverse order. Each step in that last part
+still uses P.
+
+Here are the slot calculations establishing the identity. A sweep from
+bin i to bin b, on pairs (L_j,H_j), leaves (L_(i+1),L_i) at i, puts
+(L_(j+1),H_j) at each i<j<b and leaves (H_b,H_i) at b. This follows
+by following H_i rightwards. Consequently after t sweeps of T the
+remaining interval t<j<=n-t has pairs (2(n-j-t+1),2(n-j)+1).
+The first coordinate has shifted t positions and the second has stayed
+put. Substituting at the fixed endpoints gives this state X after T.
+
+  j < m    (4(m-j), 4(m-j)+2)
+  j = m    (2, 2m-1)
+  j = m+r  (2m-1-2r, 2m-1+2r) for 1 <= r < m.
+
+Let S flip both slots within every bin. We have S P_i S = inverse(P_i).
+Define f(u)=2n+2-u for even u, and f(u)=2n-u for odd u. Reversing the
+slots within each bin and then applying f to every label sends the
+descending start to the ascending goal. Applying these two operations
+to X therefore gives the state Y required before the final reverse
+list of instructions. Indeed slot flips conjugate each P to its inverse,
+and relabelling commutes with every fixed permutation of positions.
+
+Y agrees with X to the right of m. Its first m pairs are
+  (4j-2, 4j) for j < m, then (2m-1, 4m-2).
+Label the entries of this part of Y by position 1,...,2m. In these
+position labels the corresponding part of X reads
+  (2m-2,2m), (2m-4,2m-3), ..., (2,3), (1,2m-1),
+where the interior pairs are (2(m-j),2(m-j)+1) for 2 <= j < m.
+This is exactly the descending m-bin start after the first sweep, by
+the same sweep formula. U sorts those labels, so it takes X to Y.
+
+T has m(m-1) moves. The total is
+  2m(m-1) + B(m) - (m-1) = B(2m-1).
+The resulting word again starts with the required sweep. Induction
+proves the assertion for all j. There is no reliance on large finite
+tests as evidence for the induction step.
+
+Why the opening sweep can always be arranged
+-------------------------------------------
+For the minimum a(m), the construction in fact gives the inequality
+
+  a(2m-1) <= a(m) + (2m-1)(m-1)    for every m >= 2.
+
+Here is why the sweep condition entails no extra cost.
+
+First, retain the boundaries of any shortest solution. At each boundary
+exchange the largest left label for the smallest right label if the
+former is larger, otherwise skip the step. This greedy replay still
+sorts. To prove this fix a threshold and let F_i count the labels above
+it in bins 1 through i, including F_0=0. Only F_i changes at boundary i.
+In the greedy replay its new value is
+
+  max(F_(i-1), F_(i+1)-2, F_i-1).
+
+Indeed one large card moves right precisely if the left bin has a large
+card and the right bin has space for one. Otherwise the count is unchanged.
+Every permitted swap is bounded below by the same expression, by the
+capacity of the right bin and the limit of one exchanged card. Since
+this expression is nondecreasing in every argument, the greedy counts
+are at most the original counts after every step. The sorted final
+counts are already the smallest possible for each threshold and prefix.
+Thus the replay attains them all, determining the sorted bins. Minimality
+rules out skipped steps.
+
+Next, use two fixed physical slots per bin and distinguish copies. Each
+exchange can be written as a transposition of two slots, with no internal
+reordering needed. Follow the first copy of m to leave bin 1. If both
+copies later share a bin, choose that tracked copy for the next move to
+the right. It can never move left because every exchange is improving.
+When it is in bin j<m, the next use of boundary j must move it right.
+It therefore makes a sweep through fixed slots c_1,...,c_m, one per bin.
+
+While it waits at j, all other swaps are either at boundaries less than
+j or greater than j. Those on the left avoid c_j, so they are disjoint
+from every remaining sweep transposition. Those on the right are
+disjoint from every preceding sweep transposition. An earlier left
+swap and a later right swap are disjoint from each other, since the
+tracked bin index only increases. Hence commuting disjoint swaps
+collects the word into A, the full sweep, B. Here A consists of right
+swaps and B of left swaps, each retaining its original order. Swaps
+after the tracked copy reaches m are included in B.
+
+Let D be the permutation taking each initial slot to its final slot.
+It sends every bin to its mirror bin. With right-to-left composition
+we have D = B C A, where C is the sweep. Now
+
+  (D A D^(-1)) B C = D.
+
+Thus one may start with C, follow with B, and finish with A with all
+its slot addresses mapped by D. Mirroring preserves adjacency. The
+new sequence has the original length and achieves exactly D.
+
+Finally, freely order the two slots of each initial bin so the tracked
+card starts second and every subsequent c_j is first. During the sweep
+use P at each step, so the tracked card stays second as it advances.
+This only changes the internal ordering of the bins. Carry along the
+slot addresses for the later swaps accordingly. At the end each pair
+can be freely ordered to put the distinct ranks in ascending order.
+This gives precisely the premise of the doubling construction with
+a(m) in place of B(m). When m=2 the first sweep alone cannot finish
+the task, and the same argument applies. In general, the remaining
+instructions may use any pair of physical slots of adjacent bins.
+
+Consequently the excess a(n)-B(n) cannot increase under n -> 2n-1.
+A proof for all even n >= 2 other than 6 would suffice for the full
+conjecture, using the separate verified seed 11. Indeed, repeatedly
+replace an odd n>1 by (n+1)/2 until an even number is reached. If
+this reaches 6 from a larger number, its predecessor was 11. The
+missing step is a uniform construction for the remaining even sizes.
+
+Coverage
+--------
+Write n-1 = q * 2^j with q odd. The substitution n -> 2n-1 doubles
+n-1. For every odd q from 1 through 31 except 5 the file supplies the
+even seed q+1. For q=5 use the exceptional solution at n=6 and start
+the induction at 11 when j >= 1. Every additional seed also has odd
+part of s-1 at most 31. This proves the stated coverage, since for
+n=33 the odd part is 1 and for n=34 it is 33.
+
+References
+----------
+Winkler's lower bound and the potential argument are discussed in
+M. Strehler, arXiv:2612.11309v1, sections 2 and 5.
+https://arxiv.org/abs/2612.11309
+The odd-size recursion follows the sweep idea of H. Ito, J. Teruyama
+and Y. Yoshida, Progress in Informatics 9 (2012), section 2.2.
+https://www.nii.ac.jp/pi/n9/9_3.pdf
+The distinct-slot formulation lets the verifier substitute any of the
+included seed certificates. No claim of publication priority is made.
+"""

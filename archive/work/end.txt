@@ -1,0 +1,160 @@
+}
+SIX = (1,1,2,3,2,1,3,4,5,4,3,2,1,3,2,5,4,3,2,1,4,3,2)
+
+
+def require(ok, message):
+    if not ok:
+        raise ArithmeticError(message)
+
+
+def bound(n):
+    return (n * (2*n - 1) + 2) // 3
+
+
+def expected(n):
+    return 0 if n == 1 else 23 if n == 6 else bound(n)
+
+
+def exclude_22():
+    goal = tuple(i for i in range(1, 7) for _ in range(2))
+
+    @lru_cache(None)
+    def reaches(s, left):
+        if s == goal:
+            return True
+        if not left:
+            return False
+        for j in range(0, 10, 2):
+            a, b, c, d = s[j:j+4]
+            if b > c:
+                t = s[:j] + tuple(sorted((a,c)) + sorted((b,d))) + s[j+4:]
+                if reaches(t, left-1):
+                    return True
+        return False
+
+    require(not reaches(goal[::-1], 22), "Unexpected shorter six-bin path")
+    return reaches.cache_info().currsize
+
+
+def half_six(s, back):
+    frontier = {s}
+    for t in range(11):
+        nxt = set()
+        for row in frontier:
+            for j in range(0,10,2):
+                a,b,c,d = row[j:j+4]
+                if back:
+                    if a < b and c < d and a < d:
+                        nxt.add(row[:j]+(b,d,a,c)+row[j+4:])
+                elif b > c and a > c and b > d:
+                    nxt.add(row[:j]+(c,a,d,b)+row[j+4:])
+        frontier = nxt
+    return frontier
+
+
+def meet_six():
+    goal = tuple(range(1, 13))
+    forward = half_six(goal[::-1], False)
+    backward = half_six(goal, True)
+    require(len(forward) == len(backward) == 3302, "Incorrect midpoint counts")
+    require(forward.isdisjoint(backward), "22-step midpoint found")
+    return len(forward), len(backward)
+
+
+def check_boundaries(n, word):
+    # Independent replay using only boundary indices and destination labels.
+    bins = [(i,i) for i in range(n,0,-1)]
+    for i,_ in word:
+        a,b = bins[i-1]
+        c,d = bins[i]
+        require(b > c, "Non-improving boundary")
+        bins[i-1] = tuple(sorted((a,c)))
+        bins[i] = tuple(sorted((b,d)))
+    require(bins == [(i,i) for i in range(1,n+1)], "Boundary replay failed")
+
+
+def apply(slots, i, flip):
+    j = 2*i - 2
+    a, b, c, d = slots[j:j+4]
+    u, v = (a,c) if flip & 1 else (c,a)
+    w, z = (b,d) if flip & 2 else (d,b)
+    slots[j:j+4] = u, v, w, z
+
+
+def seed(s):
+    ranks = list(range(2*s, 0, -1))
+    word = []
+    for symbol in SEEDS[s]:
+        i = DIGITS.index(symbol)
+        require(1 <= i < s, "Invalid seed boundary")
+        a, b, c, d = ranks[2*i-2:2*i+2]
+        flip = int(c > a) + 2*int(d > b)
+        apply(ranks, i, flip)
+        word.append((i, flip))
+    require(ranks == list(range(1, 2*s+1)), f"Seed {s} failed")
+    require(len(word) == bound(s), f"Wrong length for seed {s}")
+    require(word[:s-1] == [(j,0) for j in range(1,s)], "Incorrect opening")
+    return word
+
+
+def construct(n):
+    if n in SEEDS:
+        return seed(n)
+    if n <= 1 or n % 2 == 0:
+        raise ValueError(f"No seed supplied for {n} bins")
+    m = (n+1)//2
+    smaller = construct(m)
+    T = [(j,0) for i in range(1,m) for j in range(i,n-i+1)]
+    return T + smaller[m-1:] + T[::-1]
+
+
+def verify(n, show=None):
+    # Replay actual unordered piles labelled by origin, not destination.
+    piles = [[i,i] for i in range(1,n+1)]
+    goal = [p.copy() for p in piles[::-1]]
+    ranks = list(range(2*n,0,-1))
+    word = [] if n == 1 else ([(i,None) for i in SIX] if n == 6 else construct(n))
+    require(len(word) == expected(n), f"Wrong length for {n}")
+    check_boundaries(n, word)
+    for step,(i,flip) in enumerate(word,1):
+        require(1 <= i < n, "Out-of-range move")
+        a, b = piles[i-1], piles[i]
+        if n == 6:
+            x,y = min(a), max(b)
+        else:
+            x = n - (ranks[2*i-1]-1)//2
+            y = n - (ranks[2*i]-1)//2
+            apply(ranks,i,flip)
+        require(x in a and y in b and x != y, f"Illegal move {step}")
+        if show == "moves":
+            print(f"{step:5}   bin {i} gives {x}   bin {i+1} gives {y}")
+        a.remove(x)
+        b.remove(y)
+        a.append(y)
+        b.append(x)
+    require(piles == goal, f"Incorrect final piles for {n}")
+    if n not in (1,6):
+        require(ranks == list(range(1,2*n+1)), "Incorrect distinct ranks")
+    if show == "indices":
+        print(*(i for i,flip in word))
+    print(f"{n:5} bins   {len(word):8} swaps   verified")
+
+
+if __name__ == "__main__":
+    print("Six-bin exclusion checked over", exclude_22(), "state/depth pairs")
+    print("Disjoint six-bin midpoint sets of sizes", *meet_six())
+    if len(sys.argv) > 1:
+        verify(int(sys.argv[1]), "moves" if "--moves" in sys.argv else "indices")
+    else:
+        sizes = set(range(1, MAXIMUM+1)) | set(SEEDS)
+        for s in SEEDS:
+            sizes.update(1 + (s-1)*2**j for j in range(1,4))
+        # Check an initial section of the family characterization as well.
+        for n in range(2, 10000):
+            m = n
+            while m not in SEEDS and m % 2 == 1:
+                m = (m+1)//2
+            odd = (n-1) // ((n-1) & -(n-1))
+            require((n == 6 or m in SEEDS) == (odd <= 31), "Family mismatch")
+        for n in sorted(sizes):
+            verify(n)

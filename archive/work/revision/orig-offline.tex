@@ -1,0 +1,98 @@
+% Small XeTeX typesetting layer used only by the offline build on macOS.
+\catcode64=11
+\font\body="STIX Two Text/OT:-liga;-clig" at 11.8pt
+\font\it="Times New Roman Italic" at 12pt
+\font\bf="Times New Roman Bold" at 12pt
+\font\mono="Menlo" at 9.7pt
+\font\smallmono="Menlo" at 8.3pt
+\font\linesfont="Menlo" at 8pt
+\font\sf="Helvetica Neue" at 9pt
+\font\sfb="Helvetica Neue Bold" at 9pt
+\font\heading="Times New Roman Bold" at 19pt
+\font\subhead="Helvetica Neue Bold" at 11.2pt
+\font\titleface="Times New Roman Bold" at 25pt
+\font\subtitleface="Times New Roman" at 16pt
+\font\mathface="STIX Two Math/OT" at 11.8pt
+\font\maths="STIX Two Math/OT" at 8.4pt
+\font\matht="STIX Two Math/OT" at 6.6pt
+\font\its="Times New Roman Italic" at 8.4pt
+\font\itt="Times New Roman Italic" at 6.6pt
+\def\setfonts#1{\textfont#1=\mathface \scriptfont#1=\maths \scriptscriptfont#1=\matht}
+\setfonts0\setfonts2\setfonts3
+\textfont1=\it \scriptfont1=\its \scriptscriptfont1=\itt
+\count11=65
+\def\loop{\ifnum\count11<91 \XeTeXmathcode\count11=7 1 \count11 \advance\count11 by1 \expandafter\loop\fi}
+\loop \count11=97
+\def\loop{\ifnum\count11<123 \XeTeXmathcode\count11=7 1 \count11 \advance\count11 by1 \expandafter\loop\fi}
+\loop
+\thinmuskip=3mu \medmuskip=4mu plus 2mu minus 2mu \thickmuskip=5mu plus 2mu
+\XeTeXmathcode61=3 0 61 \XeTeXmathcode45=2 0 8722 \XeTeXmathcode43=2 0 43
+\XeTeXmathcode60=3 0 60 \XeTeXmathcode62=3 0 62 \XeTeXmathcode44=6 0 44
+\XeTeXmathcode40=4 0 40 \XeTeXmathcode41=5 0 41
+\def\le{\XeTeXmathchar 3 0 "2264 }\let\leq\le
+\def\ge{\XeTeXmathchar 3 0 "2265 }\let\geq\ge
+\def\ne{\XeTeXmathchar 3 0 "2260 }
+\def\in{\XeTeXmathchar 3 0 "2208 }
+\def\to{\XeTeXmathchar 3 0 "2192 }
+\def\mapsto{\XeTeXmathchar 3 0 "21A6 }
+\def\equiv{\XeTeXmathchar 3 0 "2261 }
+\def\mid{\XeTeXmathchar 3 0 "2223 }
+\def\cdot{\XeTeXmathchar 2 0 "22C5 }
+\def\times{\XeTeXmathchar 2 0 "00D7 }
+\def\ldots{…}\def\cdots{⋯}
+\def\lceil{⌈}\def\rceil{⌉}\def\lfloor{⌊}\def\rfloor{⌋}
+\def\Delta{Δ}\def\ell{ℓ}\def\alpha{α}\def\beta{β}
+\def\{{\XeTeXmathchar 4 0 123 }\def\}{\XeTeXmathchar 5 0 125 }
+\def\max{\mathop{\mathrm{max}}\nolimits}
+\def\min{\mathop{\mathrm{min}}\nolimits}
+\def\mathrm#1{{\fam0 #1}}
+\def\quad{\hskip 1em}\def\qquad{\hskip 2em}\def\,{\mskip3mu}
+\def\textbf#1{{\bf #1}}\def\emph#1{{\it #1}}\def\texttt#1{{\mono #1}}
+\def\_{\char95 }\def\&{\char38 }\def\%{\char37 }
+\def\[#1\]{$$#1$$}
+\def\begin#1{}\let\finish\end\def\end#1{\par\vfill\penalty-10000\finish}
+\def\newpage{\par\vfill\penalty-10000}
+\def\ink{\special{color push rgb 0.035 0.195 0.285}}
+\def\teal{\special{color push rgb 0.02 0.38 0.38}}
+\def\off{\special{color pop}}
+\def\section#1{\par\penalty-100\vskip 12pt{\heading\ink #1\off\par}\nobreak\vskip5pt}
+\def\subsection#1{\par\vskip7pt{\subhead\teal #1\off\par}\nobreak}
+\def\claim#1{\par\vskip3pt\noindent{\bf\ink #1.\off}\quad\ignorespaces}
+\def\proofhead{\par\noindent{\it Proof.}\quad\ignorespaces}
+\def\qend{\unskip\nobreak\hskip 6pt plus 1fill\hbox{\teal\vrule height 6pt width 6pt\off}\par}
+\def\paperhead#1#2#3{\vskip5pt\hbox to \hsize{\sfb\teal RESEARCH NOTE\quad /\quad DISCRETE MATHEMATICS\off\hfill\sf #3}\vskip15pt{\titleface\ink #1\off\par}\vskip1pt{\subtitleface #2\par}\vskip12pt\hrule height .65pt\vskip6pt}
+\def\cert#1#2{\par\nointerlineskip\vskip3pt\hbox to \hsize{\sfb\teal #1 bins\off\hfill\sf #2 exchanges}}
+\def\linecode#1{\nointerlineskip\vskip0.7pt\hbox{\linesfont\strutcode #1}}
+\def\strutcode{\vrule height 5.9pt depth 1.9pt width 0pt}
+\def\codeline#1{\nointerlineskip\vskip2pt\hbox{\smallmono\strutcode #1}}
+\def\gap{\hskip 20pt}
+\def\bibentry#1#2{\par\rightskip=0pt plus 2em\hangindent=24pt\noindent\hbox to 24pt{\sfb\teal [#1]\off\hfil}#2\par}
+\def\row#1#2#3#4#5#6#7#8{\par\nointerlineskip\vskip3pt\hbox to \hsize{\cell{#1}{#2}\hfil\cell{#3}{#4}\hfil\cell{#5}{#6}\hfil\cell{#7}{#8}}}
+\def\cell#1#2{\hbox to 96pt{\hskip8pt\sf #1\hfil\bf #2\hskip8pt}}
+\def\tableline{\par\vskip5pt\hrule height .45pt\vskip3pt}
+\def\url#1{\hfil\break{\mono #1}}
+\def\captiontext#1{\par{\sf #1\par}}
+\hsize=452pt \vsize=664pt \hoffset=9pt \voffset=-32pt
+\body \parfillskip=0pt plus 1fil \baselineskip=15pt
+\parskip=5pt \parindent=0pt \lineskip=1.5pt \lineskiplimit=1pt
+\abovedisplayskip=6pt \belowdisplayskip=6pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+\pretolerance=1600 \tolerance=2500 \emergencystretch=18pt
+\hbadness=1800 \vbadness=10000 \topskip=12pt
+\count0=1
+\output={\shipout\vbox{\offinterline
+\hbox to \hsize{\sf\ink SORTING PAIRS IN BINS\off\hfill\sf OEIS A013927}
+\vskip6pt\hrule height .45pt\vskip13pt
+\box255\vskip10pt\hrule height .45pt\vskip7pt
+\hbox to \hsize{\sf\teal PREPRINT\off\quad\sf 20 DECEMBER 2026\hfill\sfb\the\count0}}
+\global\advance\count0 by1}
+\def\break{\penalty-10000 }\def\offinterline{\baselineskip=-1000pt\lineskip=0pt\lineskiplimit=1000pt}
+\special{papersize=8.5in,11in}
+\special{pdf:docinfo << /Title (Sorting pairs in bins: exact values through 39) /Subject (Combinatorics, OEIS A013927) >>}
+\def\nobreak{\penalty10000 }
+\def\ {\hskip 3pt }
+\def\hfill{\hskip 0pt plus 1fill }
+\def\nointerlineskip{\prevdepth=-1000pt }
+
+\def\textendash{–}
+\XeTeXgenerateactualtext=1
