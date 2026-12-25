@@ -1,15 +1,19 @@
-# Sorting Pairs in Bins
-## Exact Values Through 39 and a Recurrence for Odd Sizes
+# Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes
 
-Krishiv Vaid | University of Waterloo
+**Krishiv Vaid** · University of Waterloo · Preprint, 21 December 2026
 
-ORCID: https://orcid.org/0009-0008-0402-5703
+> **Status.** This work is a preprint. It has not undergone independent peer review. The manuscript has been submitted to Hexagon Math and is awaiting moderation.
 
-Research status: Preprint; not peer-reviewed.
+| Resource | Link |
+| --- | --- |
+| Manuscript | [PDF](winkler-pairs/winkler-pairs.pdf) · [LaTeX source](winkler-pairs/main.tex) |
+| Verification programs | [winkler_proof.py](winkler-pairs/winkler_proof.py) · [audit.py](winkler-pairs/audit.py) |
+| Verified results | [results.csv](winkler-pairs/data/results.csv) |
+| Verification transcript | [verification.txt](winkler-pairs/data/verification.txt) |
+| Citation metadata | [CITATION.cff](CITATION.cff) |
+| Author | [ORCID 0009-0008-0402-5703](https://orcid.org/0009-0008-0402-5703) |
 
-Contents: Manuscript, computational source code, verification certificates, and supporting computational records.
-
-Citation: Please cite the accompanying manuscript using its archived DOI once available.
+This repository contains the manuscript, computational source code, verification certificates, and supporting computational records.
 
 The current manuscript is in [winkler-pairs/](winkler-pairs/). The archive preserves historical programs and drafts.
 
@@ -21,20 +25,23 @@ In the folder containing this README, run the following with Python 3.10 or newe
 python3 verify.py
 ```
 
-On Windows, use `py -3 verify.py`. The new launcher runs the original checks with assertions enabled. Verification needs only the Python standard library. A successful run ends with `All checks passed.`
+On Windows, use `py -3 verify.py`. The launcher runs the original checks with assertions enabled. Verification needs only the Python standard library. A successful run ends with `All checks passed.`
 
 | Location | Purpose |
 | --- | --- |
-| [winkler-pairs](winkler-pairs/README.md) | Current paper, LaTeX, certificate data, verification code, Makefile, offline build and GitHub workflow. See its README for details. |
+| [winkler-pairs](winkler-pairs/README.md) | Current paper, LaTeX, certificate data, verification code, Makefile, and offline build. See its README for details. |
 | [winkler_proof.py](winkler-pairs/winkler_proof.py) | Replays the certificates, checks the six-bin case and constructs larger examples. |
 | [audit.py](winkler-pairs/audit.py) | Checks the manuscript's words, table, move counts, reduced expressions and opening sweep. |
 | [test.py](archive/work/edits/test.py) | Checks the conjugation identity in all 24 local orders and 14,850 boundary cases. |
 | [extra.py](archive/work/revision/extra.py) | Tests the slot formulas, ceiling identity and greedy threshold transitions. |
 | [archive/work](archive/work/) | Original search programs, data files, candidate words, experimental branches, and code fragments. |
 | [archive/outputs](archive/outputs/) | Earlier Python programs and repository notes. |
+| [verify.yml](.github/workflows/verify.yml) | GitHub Actions workflow that repeats the main checks and compiles the manuscript. |
 | [SHA256SUMS](SHA256SUMS) | File checksums for this distribution. |
 
 The audit covers 87 sizes and 879,034 moves. These computations check finite examples. The manuscript supplies the mathematical argument for the infinite families.
+
+The programs check finite cases by computation. They do not verify the full mathematical proof. The lower bound, the opening-sweep lemma and the general recurrence are written arguments in the manuscript, and they have been neither formally verified nor independently reviewed.
 
 ## Run a small discovery search
 
@@ -56,3 +63,9 @@ The archive preserves the original relative paths, including intermediate data, 
 For the current typesetting instructions, see [the paper README](winkler-pairs/README.md). The historical folders `archive/work/revision`, `archive/work/edits` and `archive/work/typeset` preserve editing and PDF tests. Their optional tools include Tectonic, Poppler, Swift with macOS PDFKit and AppKit, Pillow, pdfplumber, pypdf and pypdfium2. Historical build scripts target earlier layouts and may expect generated images or a working copy of the paper. Use the current build scripts inside `winkler-pairs` for the released paper.
 
 This distribution includes saved project source and text data. It omits compiled binaries, caches, duplicate extraction folders, page screenshots, and external software installations.
+
+## Citation
+
+> Vaid, Krishiv. *Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes*. Preprint, 21 December 2026.
+
+Machine-readable metadata is in [CITATION.cff](CITATION.cff). No permanent archive identifier has been assigned yet. One will be added here when it exists.

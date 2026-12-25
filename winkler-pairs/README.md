@@ -2,7 +2,16 @@
 
 **Krishiv Vaid** · University of Waterloo · Preprint, 21 December 2026
 
-[Read the paper](winkler-pairs.pdf) · [LaTeX source](main.tex) · [Verified values](data/results.csv) · [Verification transcript](data/verification.txt)
+> **Status.** This work is a preprint. It has not undergone independent peer review. The manuscript has been submitted to Hexagon Math and is awaiting moderation.
+
+| Resource | Link |
+| --- | --- |
+| Manuscript | [PDF](winkler-pairs.pdf) · [LaTeX source](main.tex) |
+| Verification programs | [winkler_proof.py](winkler_proof.py) · [audit.py](audit.py) |
+| Verified results | [results.csv](data/results.csv) |
+| Verification transcript | [verification.txt](data/verification.txt) |
+| Citation metadata | [CITATION.cff](CITATION.cff) |
+| Author | [ORCID 0009-0008-0402-5703](https://orcid.org/0009-0008-0402-5703) |
 
 How many exchanges between neighboring bins are needed to reverse a row of pairs? Each bin starts with two copies of its index. A move exchanges one card from each of two adjacent bins.
 
@@ -60,23 +69,24 @@ A size with no supplied base raises an error. That says nothing about attainabil
 | [audit.py](audit.py) | Separate replay of printed exchanges and checks against the manuscript |
 | [data/results.csv](data/results.csv) | All tested sizes, their minima and the odd part of $n-1$, left blank at 1 |
 | [data/verification.txt](data/verification.txt) | Expected output of the default run |
-| [.github/workflows/verify.yml](.github/workflows/verify.yml) | Automated verification and LaTeX build |
+| [.github/workflows/verify.yml](../.github/workflows/verify.yml) | Automated verification and LaTeX build |
 | [offline/](offline/) | Optional macOS typesetting files for an earlier PDF |
 
-The finite upper bounds are checked by replay. The lower bound and recurrence are mathematical arguments. No claim of proof-assistant verification is made. The discovery search was heuristic and is unnecessary for reproducing these results. The verifier includes extra words at 31, 35, 41 and 57 for cross-checking.
+The finite upper bounds are checked by replay. The lower bound and recurrence are mathematical arguments. No claim of proof-assistant verification is made. The programs check finite cases and do not verify the full mathematical proof, which has not been independently reviewed. The discovery search was heuristic and is unnecessary for reproducing these results. The verifier includes extra words at 31, 35, 41 and 57 for cross-checking.
 
 ## Build the manuscript
 
 With a normal TeX Live installation, run `make paper` to produce `main.pdf`. Alternatively compile `main.tex` twice with pdfLaTeX, or upload that file alone to Overleaf. The bibliography and appendix data are inline.
 
 `main.tex` and `winkler-pairs.pdf` are the finalized files from the parent research folder. The `offline/` build files were supplied with an earlier version; their output has not been checked against these files.
-The stored verification transcript comes from the earlier package; the checks have not yet been rerun on this staged copy.
-`
+
+The checks have been rerun on the files in this repository, and the output of `winkler_proof.py` matches the stored verification transcript exactly.
+
 ## Context and citation
 
 The odd-size construction builds on [Ito, Teruyama and Yoshida (2012)](https://doi.org/10.2201/NiiPi.2012.9.2). [Strehler (2026), version 1](https://arxiv.org/abs/2612.11309v1) gives earlier certificates and lists 24 as the first open case in that preprint. See the manuscript for full references.
 
-[Citation metadata](CITATION.cff)
+Please cite the preprint as follows. Machine-readable metadata is in [CITATION.cff](CITATION.cff). No permanent archive identifier has been assigned yet.
 
 > Vaid, Krishiv. *Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes*. Preprint, 21 December 2026.
 
