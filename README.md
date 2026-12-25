@@ -11,6 +11,7 @@
 | Resource | Link |
 | --- | --- |
 | Official preprint | [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1) |
+| Zenodo archives | Preprint: [10.5281/zenodo.25618125](https://doi.org/10.5281/zenodo.25618125) · Software: [10.5281/zenodo.25618152](https://doi.org/10.5281/zenodo.25618152) |
 | Manuscript | [PDF](winkler-pairs/winkler-pairs.pdf) · [LaTeX source](winkler-pairs/main.tex) |
 | Verification programs | [winkler_proof.py](winkler-pairs/winkler_proof.py) · [audit.py](winkler-pairs/audit.py) |
 | Verified results | [results.csv](winkler-pairs/data/results.csv) |
@@ -87,7 +88,9 @@ BibTeX entry from the Hexagon record:
 }
 ```
 
-Machine-readable metadata is in [CITATION.cff](CITATION.cff). Zenodo and arXiv identifiers will be added later.
+Machine-readable metadata is in [CITATION.cff](CITATION.cff).
+
+Permanent Zenodo archives are available for the preprint ([10.5281/zenodo.25618125](https://doi.org/10.5281/zenodo.25618125)) and the software ([10.5281/zenodo.25618152](https://doi.org/10.5281/zenodo.25618152)). These DOIs always resolve to the latest archived version. An arXiv identifier will be added later.
 
 ## License
 

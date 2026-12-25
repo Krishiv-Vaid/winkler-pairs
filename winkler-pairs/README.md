@@ -11,6 +11,7 @@
 | Resource | Link |
 | --- | --- |
 | Official preprint | [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1) |
+| Zenodo archives | Preprint: [10.5281/zenodo.25618125](https://doi.org/10.5281/zenodo.25618125) · Software: [10.5281/zenodo.25618152](https://doi.org/10.5281/zenodo.25618152) |
 | Manuscript | [PDF](winkler-pairs.pdf) · [LaTeX source](main.tex) |
 | Verification programs | [winkler_proof.py](winkler_proof.py) · [audit.py](audit.py) |
 | Verified results | [results.csv](data/results.csv) |
@@ -91,7 +92,9 @@ The checks have been rerun on the files in this repository, and the output of `w
 
 The odd-size construction builds on [Ito, Teruyama and Yoshida (2012)](https://doi.org/10.2201/NiiPi.2012.9.2). [Strehler (2026), version 1](https://arxiv.org/abs/2612.11309v1) gives earlier certificates and lists 24 as the first open case in that preprint. See the manuscript for full references.
 
-Please cite the preprint as follows. Machine-readable metadata is in [CITATION.cff](CITATION.cff). Zenodo and arXiv identifiers will be added later.
+Please cite the preprint as follows. Machine-readable metadata is in [CITATION.cff](CITATION.cff).
+
+Permanent Zenodo archives are available for the preprint ([10.5281/zenodo.25618125](https://doi.org/10.5281/zenodo.25618125)) and the software ([10.5281/zenodo.25618152](https://doi.org/10.5281/zenodo.25618152)). These DOIs always resolve to the latest archived version. An arXiv identifier will be added later.
 
 > Vaid, Krishiv. *Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes*. Hexagon Math preprint, [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1), 25 December 2026. Not peer-reviewed.
 

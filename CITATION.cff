@@ -8,6 +8,10 @@ authors:
     affiliation: "University of Waterloo"
     orcid: "https://orcid.org/0009-0008-0402-5703"
 repository-code: "https://github.com/Krishiv-Vaid/winkler-pairs"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25618152"
+    description: "Zenodo software archive, all versions"
 license: MIT
 preferred-citation:
   type: generic
@@ -24,6 +28,9 @@ preferred-citation:
     - type: other
       value: "hexagon:2612.07537v1"
       description: "Hexagon Math identifier, version 1"
+    - type: doi
+      value: "10.5281/zenodo.25618125"
+      description: "Zenodo preprint archive, all versions"
   publisher:
     name: "Hexagon Math"
   version: "1"
