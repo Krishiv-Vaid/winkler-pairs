@@ -1,13 +1,16 @@
 # Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes
 
-**Krishiv Vaid** · University of Waterloo · Preprint, 21 December 2026
+**Krishiv Vaid** · University of Waterloo · Preprint, 25 December 2026
+
+**Read the preprint on Hexagon Math: [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1)**
 
 [![Verify certificates and build paper](https://github.com/Krishiv-Vaid/winkler-pairs/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Krishiv-Vaid/winkler-pairs/actions/workflows/verify.yml)
 
-> **Status.** This work is a preprint. It has not undergone independent peer review. The manuscript has been submitted to Hexagon Math and is awaiting moderation.
+> **Status.** Published preprint on Hexagon Math; not peer-reviewed. Version 1 appeared on 25 December 2026 under math.CO (Combinatorics).
 
 | Resource | Link |
 | --- | --- |
+| Official preprint | [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1) |
 | Manuscript | [PDF](winkler-pairs/winkler-pairs.pdf) · [LaTeX source](winkler-pairs/main.tex) |
 | Verification programs | [winkler_proof.py](winkler-pairs/winkler_proof.py) · [audit.py](winkler-pairs/audit.py) |
 | Verified results | [results.csv](winkler-pairs/data/results.csv) |
@@ -68,6 +71,22 @@ This distribution includes saved project source and text data. It omits compiled
 
 ## Citation
 
-> Vaid, Krishiv. *Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes*. Preprint, 21 December 2026.
+> Vaid, Krishiv. *Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes*. Hexagon Math preprint, [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1), 25 December 2026. Not peer-reviewed.
 
-Machine-readable metadata is in [CITATION.cff](CITATION.cff). No permanent archive identifier has been assigned yet. One will be added here when it exists.
+BibTeX entry from the Hexagon record:
+
+```bibtex
+@misc{hexagon:2612.07537v1,
+  title={Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes},
+  author={{Krishiv Vaid}},
+  key={hexagon:2612.07537v1},
+  howpublished={Hexagon preprint hexagon:2612.07537v1},
+  year={2026},
+  note={Contributor credit: Krishiv Vaid. Text origin: A mix of human-written and AI-generated. All parts of this contribution have been checked and understood by a human. Declared AI tools: OpenAI Codex},
+  url={https://hexagonmath.org/2612.07537v1}
+}
+```
+
+The Hexagon record lists the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/) for the paper. No license has been chosen for the software in this repository.
+
+Machine-readable metadata is in [CITATION.cff](CITATION.cff). Zenodo and arXiv identifiers will be added later.

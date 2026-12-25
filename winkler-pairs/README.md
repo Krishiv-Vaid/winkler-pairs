@@ -1,13 +1,16 @@
 # Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes
 
-**Krishiv Vaid** · University of Waterloo · Preprint, 21 December 2026
+**Krishiv Vaid** · University of Waterloo · Preprint, 25 December 2026
+
+**Read the preprint on Hexagon Math: [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1)**
 
 [![Verify certificates and build paper](https://github.com/Krishiv-Vaid/winkler-pairs/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Krishiv-Vaid/winkler-pairs/actions/workflows/verify.yml)
 
-> **Status.** This work is a preprint. It has not undergone independent peer review. The manuscript has been submitted to Hexagon Math and is awaiting moderation.
+> **Status.** Published preprint on Hexagon Math; not peer-reviewed. Version 1 appeared on 25 December 2026 under math.CO (Combinatorics).
 
 | Resource | Link |
 | --- | --- |
+| Official preprint | [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1) |
 | Manuscript | [PDF](winkler-pairs.pdf) · [LaTeX source](main.tex) |
 | Verification programs | [winkler_proof.py](winkler_proof.py) · [audit.py](audit.py) |
 | Verified results | [results.csv](data/results.csv) |
@@ -88,8 +91,24 @@ The checks have been rerun on the files in this repository, and the output of `w
 
 The odd-size construction builds on [Ito, Teruyama and Yoshida (2012)](https://doi.org/10.2201/NiiPi.2012.9.2). [Strehler (2026), version 1](https://arxiv.org/abs/2612.11309v1) gives earlier certificates and lists 24 as the first open case in that preprint. See the manuscript for full references.
 
-Please cite the preprint as follows. Machine-readable metadata is in [CITATION.cff](CITATION.cff). No permanent archive identifier has been assigned yet.
+Please cite the preprint as follows. Machine-readable metadata is in [CITATION.cff](CITATION.cff). Zenodo and arXiv identifiers will be added later.
 
-> Vaid, Krishiv. *Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes*. Preprint, 21 December 2026.
+> Vaid, Krishiv. *Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes*. Hexagon Math preprint, [hexagon:2612.07537v1](https://hexagonmath.org/2612.07537v1), 25 December 2026. Not peer-reviewed.
+
+BibTeX entry from the Hexagon record:
+
+```bibtex
+@misc{hexagon:2612.07537v1,
+  title={Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes},
+  author={{Krishiv Vaid}},
+  key={hexagon:2612.07537v1},
+  howpublished={Hexagon preprint hexagon:2612.07537v1},
+  year={2026},
+  note={Contributor credit: Krishiv Vaid. Text origin: A mix of human-written and AI-generated. All parts of this contribution have been checked and understood by a human. Declared AI tools: OpenAI Codex},
+  url={https://hexagonmath.org/2612.07537v1}
+}
+```
+
+The Hexagon record lists the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/) for the paper. No license has been chosen for the software in this repository.
 
 OpenAI Codex assisted with this work by running the searches, drafting the proofs and manuscript, and writing the verification code. I flagged the ambiguity in Theorem 5 about whether the relabeling changes the boundary index. This preprint has not been independently peer reviewed. No claim of publication priority is made.

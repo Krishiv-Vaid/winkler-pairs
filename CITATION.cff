@@ -9,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0008-0402-5703"
 repository-code: "https://github.com/Krishiv-Vaid/winkler-pairs"
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "Sorting Pairs in Bins: Exact Values Through 39 and a Recurrence for Odd Sizes"
   authors:
     - family-names: "Vaid"
@@ -18,6 +18,16 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-0402-5703"
   status: preprint
   repository-code: "https://github.com/Krishiv-Vaid/winkler-pairs"
+  url: "https://hexagonmath.org/2612.07537v1"
+  identifiers:
+    - type: other
+      value: "hexagon:2612.07537v1"
+      description: "Hexagon Math identifier, version 1"
+  publisher:
+    name: "Hexagon Math"
+  version: "1"
+  license-url: "https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/"
+  date-published: 2026-12-25
   year: 2026
   month: 12
-  notes: "Preprint, 21 December 2026. Not independently peer reviewed. OEIS A013927."
+  notes: "Published preprint on Hexagon Math; not peer-reviewed. Subject math.CO. OEIS A013927."
