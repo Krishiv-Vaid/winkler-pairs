@@ -2,6 +2,8 @@
 
 **Krishiv Vaid** · University of Waterloo · Preprint, 21 December 2026
 
+[![Verify certificates and build paper](https://github.com/Krishiv-Vaid/winkler-pairs/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Krishiv-Vaid/winkler-pairs/actions/workflows/verify.yml)
+
 > **Status.** This work is a preprint. It has not undergone independent peer review. The manuscript has been submitted to Hexagon Math and is awaiting moderation.
 
 | Resource | Link |
